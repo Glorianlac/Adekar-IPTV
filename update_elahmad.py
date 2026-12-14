@@ -4,9 +4,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-# Remplacez par l'URL exacte de la page Samira TV
-PAGE_URL = "https://www.elahmad.ru/tv-arab-online/"
-# Mot-clé présent dans l'URL du flux Samira TV (ex: "samira")
+PAGE_URL = "https://www.elahmad.ru/tv/samira-tv.php"
 STREAM_KEYWORD = "samira"
 
 M3U_PATH = Path("adekar.m3u")  # Vérifiez le nom exact de votre fichier M3U
