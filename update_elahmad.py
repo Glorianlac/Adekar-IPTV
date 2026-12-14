@@ -7,7 +7,7 @@ from pathlib import Path
 PAGE_URL = "https://www.elahmad.ru/tv/samira-tv.php"
 STREAM_KEYWORD = "samira"
 
-M3U_PATH = Path("adekar.m3u")  # Vérifiez le nom exact de votre fichier M3U
+M3U_PATH = Path("adekar.m3u")
 CHANNEL_NAME = "Samira TV"
 GROUP_TITLE = "Algérie"
 
@@ -21,14 +21,16 @@ HEADERS = {
 }
 
 
-def fetch_html(url: str, referer: str | None = None) -> str:
+def fetch_html(url: str, referer: str | None = None) -> tuple[str, int]:
     headers = dict(HEADERS)
     if referer:
         headers["Referer"] = referer
     req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=20) as resp:
+        status = resp.getcode() or 200
         charset = resp.headers.get_content_charset() or "utf-8"
-        return resp.read().decode(charset, errors="replace")
+        text = resp.read().decode(charset, errors="replace")
+        return text, status
 
 
 def find_all_m3u8(text: str, base_url: str) -> list[str]:
@@ -46,8 +48,37 @@ def find_all_m3u8(text: str, base_url: str) -> list[str]:
     return results
 
 
+def debug_page_structure(html: str, page_url: str) -> None:
+    print(f"Taille du HTML reçu : {len(html)} caractères")
+
+    iframes = re.findall(r"""<iframe[^>]*>.*?</iframe>|<iframe[^>]*/?>""", html, flags=re.IGNORECASE | re.DOTALL)
+    print(f"Balises <iframe> trouvées ({len(iframes)}) :")
+    for tag in iframes[:10]:
+        print("  ", re.sub(r"\s+", " ", tag)[:220])
+
+    scripts_src = re.findall(r"""<script[^>]+src=["']([^"']+)["']""", html, flags=re.IGNORECASE)
+    print(f"Scripts externes ({len(scripts_src)}) :")
+    for src in scripts_src[:15]:
+        print("  ", urllib.parse.urljoin(page_url, html_lib.unescape(src)))
+
+    interesting_urls = re.findall(
+        r"""https?://[^\s"'<>\\]+(?:m3u8|\.ts|player|embed|stream|hls|tv|samira|elahmad)[^\s"'<>\\]*""",
+        html_lib.unescape(html).replace("\\/", "/"),
+        flags=re.IGNORECASE,
+    )
+    unique_urls: list[str] = []
+    for u in interesting_urls:
+        if u not in unique_urls:
+            unique_urls.append(u)
+    print(f"URLs liées au lecteur/flux repérées ({len(unique_urls)}) :")
+    for u in unique_urls[:20]:
+        print("  ", u)
+
+
 def extract_stream_url(page_url: str, keyword: str) -> str | None:
-    html = fetch_html(page_url)
+    html, status = fetch_html(page_url)
+    print(f"HTTP {status} sur {page_url}")
+
     candidates = find_all_m3u8(html, page_url)
 
     iframe_srcs = re.findall(
@@ -56,12 +87,13 @@ def extract_stream_url(page_url: str, keyword: str) -> str | None:
     for src in iframe_srcs:
         iframe_url = urllib.parse.urljoin(page_url, html_lib.unescape(src))
         try:
-            iframe_html = fetch_html(iframe_url, referer=page_url)
+            iframe_html, iframe_status = fetch_html(iframe_url, referer=page_url)
+            print(f"HTTP {iframe_status} sur iframe {iframe_url}")
             for u in find_all_m3u8(iframe_html, iframe_url):
                 if u not in candidates:
                     candidates.append(u)
-        except Exception:
-            continue
+        except Exception as exc:
+            print(f"Erreur sur iframe {iframe_url} : {exc}")
 
     print(f"Flux .m3u8 détectés ({len(candidates)}) :")
     for c in candidates:
@@ -71,6 +103,7 @@ def extract_stream_url(page_url: str, keyword: str) -> str | None:
         if keyword.lower() in url.lower():
             return url
 
+    debug_page_structure(html, page_url)
     return None
 
 
@@ -112,7 +145,7 @@ def main() -> None:
     if not stream_url:
         raise RuntimeError(
             f"Aucun flux correspondant à '{STREAM_KEYWORD}' trouvé. "
-            "Vérifiez PAGE_URL et les candidats affichés ci-dessus."
+            "Consultez les informations de diagnostic affichées ci-dessus."
         )
 
     update_m3u(M3U_PATH, CHANNEL_NAME, GROUP_TITLE, stream_url)
