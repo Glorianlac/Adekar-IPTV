@@ -1,61 +1,96 @@
+import re
+import urllib.parse
 import urllib.request
-import xml.etree.ElementTree as ET
-import subprocess
+from pathlib import Path
 
-CHANNEL_ID = "UC-k9Z9hRvx30VxEH2VEhI0w"
-RSS_URL = f"https://www.youtube.com/feeds/videos.xml?channel_id={CHANNEL_ID}"
-GROUP_TITLE = "Recitations' Mesk | مِسكُ التِلاوات"
-LOGO_URL = "https://yt3.googleusercontent.com/ytc/AIdro_k00000000000000000000000000000000000000=s176-c-k-c0x00ffffff-no-rj"
-OUTPUT_FILE = "adekar.m3u"
+PAGE_URL = "https://www.elahmad.ru/tv-arab-online/"
+M3U_PATH = Path("playlist.m3u")
+CHANNEL_NAME = "Programme national"
+GROUP_TITLE = "Algérie"
 
-def get_videos_from_rss(rss_url):
-    req = urllib.request.Request(rss_url, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=15) as resp:
-        xml_data = resp.read()
-    root = ET.fromstring(xml_data)
-    ns = {
-        "atom": "http://www.w3.org/2005/Atom",
-        "yt": "http://www.youtube.com/xml/schemas/2015",
-        "media": "http://search.yahoo.com/mrss/",
-    }
-    entries = []
-    for entry in root.findall("atom:entry", ns):
-        video_id_el = entry.find("yt:videoId", ns)
-        title_el = entry.find("atom:title", ns)
-        thumb_el = entry.find("media:group/media:thumbnail", ns)
-        if video_id_el is not None and title_el is not None:
-            vid = video_id_el.text.strip()
-            title = title_el.text.strip().replace(",", " -")
-            thumb = thumb_el.attrib.get("url", LOGO_URL) if thumb_el is not None else LOGO_URL
-            entries.append((vid, title, thumb))
-    return entries
+HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/124.0.0.0 Safari/537.36"
+    ),
+    "Referer": PAGE_URL,
+}
 
-def resolve_stream_url(video_id):
-    url = f"https://www.youtube.com/watch?v={video_id}"
-    cmd = [
-        "yt-dlp",
-        "--no-warnings",
-        "-f", "best[ext=mp4]/best",
-        "-g",
-        url,
+
+def fetch_html(url: str) -> str:
+    req = urllib.request.Request(url, headers=HEADERS)
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        charset = resp.headers.get_content_charset() or "utf-8"
+        return resp.read().decode(charset, errors="replace")
+
+
+def extract_stream_url(html: str, base_url: str) -> str | None:
+    """
+    Recherche un lien .m3u8 (ou flux HLS) dans le HTML/JS de la page.
+    À adapter selon la structure réelle de la page ou du lecteur intégré.
+    """
+    patterns = [
+        r"""https?://[^\s"'<>]+\.m3u8[^\s"'<>]*""",
+        r"""["']([^"']*\.m3u8[^"']*)["']""",
     ]
-    try:
-        res = subprocess.run(cmd, capture_output=True, text=True, timeout=25)
-        if res.returncode == 0 and res.stdout.strip():
-            return res.stdout.strip().splitlines()[0]
-    except Exception:
-        pass
+    for pattern in patterns:
+        match = re.search(pattern, html, flags=re.IGNORECASE)
+        if match:
+            raw_url = match.group(1) if match.lastindex else match.group(0)
+            raw_url = raw_url.replace("\\/", "/")
+            return urllib.parse.urljoin(base_url, raw_url)
     return None
 
-def main():
-    videos = get_videos_from_rss(RSS_URL)
-    lines = ["#EXTM3U"]
-    for vid, title, thumb in videos:
-        stream_url = resolve_stream_url(vid) or f"https://www.youtube.com/watch?v={vid}"
-        lines.append(f'#EXTINF:-1 tvg-id="{vid}" tvg-logo="{thumb}" group-title="{GROUP_TITLE}",{title}')
-        lines.append(stream_url)
-    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
-        f.write("\n".join(lines) + "\n")
+
+def update_m3u(m3u_file: Path, channel_name: str, group_title: str, new_url: str) -> None:
+    extinf_line = f'#EXTINF:-1 group-title="{group_title}",{channel_name}'
+
+    if not m3u_file.exists():
+        content = f"#EXTM3U\n{extinf_line}\n{new_url}\n"
+        m3u_file.write_text(content, encoding="utf-8")
+        return
+
+    lines = m3u_file.read_text(encoding="utf-8").splitlines()
+    updated_lines: list[str] = []
+    replaced = False
+
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        if line.startswith("#EXTINF:") and channel_name.lower() in line.lower():
+            updated_lines.append(line)  # Conserve group-title, tvg-id, logo, etc.
+            updated_lines.append(new_url)
+            replaced = True
+            # Saute l'ancienne ligne d'URL si présente
+            if i + 1 < len(lines) and not lines[i + 1].startswith("#"):
+                i += 1
+        else:
+            updated_lines.append(line)
+        i += 1
+
+    if not replaced:
+        if not updated_lines or not updated_lines[0].startswith("#EXTM3U"):
+            updated_lines.insert(0, "#EXTM3U")
+        updated_lines.append(extinf_line)
+        updated_lines.append(new_url)
+
+    m3u_file.write_text("\n".join(updated_lines) + "\n", encoding="utf-8")
+
+
+def main() -> None:
+    html = fetch_html(PAGE_URL)
+    stream_url = extract_stream_url(html, PAGE_URL)
+
+    if not stream_url:
+        raise RuntimeError(
+            "Aucun lien .m3u8 trouvé dans le HTML brut. "
+            "Le lecteur charge peut-être le flux via JavaScript ou une iframe."
+        )
+
+    update_m3u(M3U_PATH, CHANNEL_NAME, GROUP_TITLE, stream_url)
+    print(f"Playlist mise à jour : {stream_url}")
+
 
 if __name__ == "__main__":
     main()
