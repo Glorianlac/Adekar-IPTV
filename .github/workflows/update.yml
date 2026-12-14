@@ -1,13 +1,23 @@
-name: Keep Adekar IPTV Playlist
+name: Adekar IPTV Playlist Check
 
 on:
+  schedule:
+    - cron: "0 */12 * * *"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
-  check:
+  validate:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-      - name: Verify playlist
-        run: cat adekar.m3u
+
+      - name: Validate adekar.m3u
+        run: |
+          test -f adekar.m3u
+          grep -q "^#EXTM3U" adekar.m3u
+          grep -q "^#EXTINF:-1" adekar.m3u
+          echo "adekar.m3u est valide et prêt pour Televizo."
