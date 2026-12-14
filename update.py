@@ -34,28 +34,26 @@ def resolve_stream_url(video_id):
     url = f"https://www.youtube.com/watch?v={video_id}"
     cmd = [
         "yt-dlp",
+        "--no-warnings",
         "-f", "best[ext=mp4]/best",
         "-g",
-        "--no-warnings",
-        url
+        url,
     ]
     try:
-        res = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
+        res = subprocess.run(cmd, capture_output=True, text=True, timeout=25)
         if res.returncode == 0 and res.stdout.strip():
             return res.stdout.strip().splitlines()[0]
-    except Exception as e:
-        print(f"Erreur sur {video_id}: {e}")
+    except Exception:
+        pass
     return None
 
 def main():
     videos = get_videos_from_rss(RSS_URL)
     lines = ["#EXTM3U"]
     for vid, title, thumb in videos:
-        stream_url = resolve_stream_url(vid)
-        if stream_url:
-            lines.append(f'#EXTINF:-1 tvg-id="{vid}" tvg-logo="{thumb}" group-title="{GROUP_TITLE}",{title}')
-            lines.append(stream_url)
-            print(f"Ajouté : {title}")
+        stream_url = resolve_stream_url(vid) or f"https://www.youtube.com/watch?v={vid}"
+        lines.append(f'#EXTINF:-1 tvg-id="{vid}" tvg-logo="{thumb}" group-title="{GROUP_TITLE}",{title}')
+        lines.append(stream_url)
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
 
