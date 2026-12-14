@@ -4,9 +4,13 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+# Remplacez par l'URL exacte de la page Samira TV
 PAGE_URL = "https://www.elahmad.ru/tv-arab-online/"
-M3U_PATH = Path("playlist.m3u")
-CHANNEL_NAME = "Programme national"
+# Mot-clé présent dans l'URL du flux Samira TV (ex: "samira")
+STREAM_KEYWORD = "samira"
+
+M3U_PATH = Path("adekar.m3u")  # Vérifiez le nom exact de votre fichier M3U
+CHANNEL_NAME = "Samira TV"
 GROUP_TITLE = "Algérie"
 
 HEADERS = {
@@ -29,29 +33,25 @@ def fetch_html(url: str, referer: str | None = None) -> str:
         return resp.read().decode(charset, errors="replace")
 
 
-def find_m3u8_in_text(text: str, base_url: str) -> str | None:
+def find_all_m3u8(text: str, base_url: str) -> list[str]:
     cleaned = html_lib.unescape(text).replace("\\/", "/")
-    patterns = [
+    matches = re.findall(
         r"""https?://[^\s"'<>\\]+\.m3u8[^\s"'<>\\]*""",
-        r"""["']([^"']*\.m3u8[^"']*)["']""",
-    ]
-    for pattern in patterns:
-        match = re.search(pattern, cleaned, flags=re.IGNORECASE)
-        if match:
-            raw_url = match.group(1) if match.lastindex else match.group(0)
-            return urllib.parse.urljoin(base_url, raw_url.strip())
-    return None
+        cleaned,
+        flags=re.IGNORECASE,
+    )
+    results: list[str] = []
+    for raw in matches:
+        full_url = urllib.parse.urljoin(base_url, raw.strip())
+        if full_url not in results:
+            results.append(full_url)
+    return results
 
 
-def extract_stream_url(page_url: str) -> str | None:
+def extract_stream_url(page_url: str, keyword: str) -> str | None:
     html = fetch_html(page_url)
+    candidates = find_all_m3u8(html, page_url)
 
-    # 1. Recherche directe dans le HTML de la page principale
-    direct = find_m3u8_in_text(html, page_url)
-    if direct:
-        return direct
-
-    # 2. Recherche dans les iframes intégrées
     iframe_srcs = re.findall(
         r"""<iframe[^>]+src=["']([^"']+)["']""", html, flags=re.IGNORECASE
     )
@@ -59,11 +59,19 @@ def extract_stream_url(page_url: str) -> str | None:
         iframe_url = urllib.parse.urljoin(page_url, html_lib.unescape(src))
         try:
             iframe_html = fetch_html(iframe_url, referer=page_url)
-            found = find_m3u8_in_text(iframe_html, iframe_url)
-            if found:
-                return found
+            for u in find_all_m3u8(iframe_html, iframe_url):
+                if u not in candidates:
+                    candidates.append(u)
         except Exception:
             continue
+
+    print(f"Flux .m3u8 détectés ({len(candidates)}) :")
+    for c in candidates:
+        print(" -", c)
+
+    for url in candidates:
+        if keyword.lower() in url.lower():
+            return url
 
     return None
 
@@ -102,15 +110,15 @@ def update_m3u(m3u_file: Path, channel_name: str, group_title: str, new_url: str
 
 
 def main() -> None:
-    stream_url = extract_stream_url(PAGE_URL)
+    stream_url = extract_stream_url(PAGE_URL, STREAM_KEYWORD)
     if not stream_url:
         raise RuntimeError(
-            "Toujours aucun lien .m3u8 trouvé : le lien est probablement "
-            "généré par JavaScript dans le navigateur ou bloqué sur l'IP du runner."
+            f"Aucun flux correspondant à '{STREAM_KEYWORD}' trouvé. "
+            "Vérifiez PAGE_URL et les candidats affichés ci-dessus."
         )
 
     update_m3u(M3U_PATH, CHANNEL_NAME, GROUP_TITLE, stream_url)
-    print(f"Playlist mise à jour : {stream_url}")
+    print(f"Playlist mise à jour avec Samira TV : {stream_url}")
 
 
 if __name__ == "__main__":
