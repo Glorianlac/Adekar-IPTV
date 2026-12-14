@@ -1,3 +1,4 @@
+import html as html_lib
 import re
 import urllib.parse
 import urllib.request
@@ -18,28 +19,52 @@ HEADERS = {
 }
 
 
-def fetch_html(url: str) -> str:
-    req = urllib.request.Request(url, headers=HEADERS)
+def fetch_html(url: str, referer: str | None = None) -> str:
+    headers = dict(HEADERS)
+    if referer:
+        headers["Referer"] = referer
+    req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=20) as resp:
         charset = resp.headers.get_content_charset() or "utf-8"
         return resp.read().decode(charset, errors="replace")
 
 
-def extract_stream_url(html: str, base_url: str) -> str | None:
-    """
-    Recherche un lien .m3u8 (ou flux HLS) dans le HTML/JS de la page.
-    À adapter selon la structure réelle de la page ou du lecteur intégré.
-    """
+def find_m3u8_in_text(text: str, base_url: str) -> str | None:
+    cleaned = html_lib.unescape(text).replace("\\/", "/")
     patterns = [
-        r"""https?://[^\s"'<>]+\.m3u8[^\s"'<>]*""",
+        r"""https?://[^\s"'<>\\]+\.m3u8[^\s"'<>\\]*""",
         r"""["']([^"']*\.m3u8[^"']*)["']""",
     ]
     for pattern in patterns:
-        match = re.search(pattern, html, flags=re.IGNORECASE)
+        match = re.search(pattern, cleaned, flags=re.IGNORECASE)
         if match:
             raw_url = match.group(1) if match.lastindex else match.group(0)
-            raw_url = raw_url.replace("\\/", "/")
-            return urllib.parse.urljoin(base_url, raw_url)
+            return urllib.parse.urljoin(base_url, raw_url.strip())
+    return None
+
+
+def extract_stream_url(page_url: str) -> str | None:
+    html = fetch_html(page_url)
+
+    # 1. Recherche directe dans le HTML de la page principale
+    direct = find_m3u8_in_text(html, page_url)
+    if direct:
+        return direct
+
+    # 2. Recherche dans les iframes intégrées
+    iframe_srcs = re.findall(
+        r"""<iframe[^>]+src=["']([^"']+)["']""", html, flags=re.IGNORECASE
+    )
+    for src in iframe_srcs:
+        iframe_url = urllib.parse.urljoin(page_url, html_lib.unescape(src))
+        try:
+            iframe_html = fetch_html(iframe_url, referer=page_url)
+            found = find_m3u8_in_text(iframe_html, iframe_url)
+            if found:
+                return found
+        except Exception:
+            continue
+
     return None
 
 
@@ -47,8 +72,7 @@ def update_m3u(m3u_file: Path, channel_name: str, group_title: str, new_url: str
     extinf_line = f'#EXTINF:-1 group-title="{group_title}",{channel_name}'
 
     if not m3u_file.exists():
-        content = f"#EXTM3U\n{extinf_line}\n{new_url}\n"
-        m3u_file.write_text(content, encoding="utf-8")
+        m3u_file.write_text(f"#EXTM3U\n{extinf_line}\n{new_url}\n", encoding="utf-8")
         return
 
     lines = m3u_file.read_text(encoding="utf-8").splitlines()
@@ -59,10 +83,9 @@ def update_m3u(m3u_file: Path, channel_name: str, group_title: str, new_url: str
     while i < len(lines):
         line = lines[i]
         if line.startswith("#EXTINF:") and channel_name.lower() in line.lower():
-            updated_lines.append(line)  # Conserve group-title, tvg-id, logo, etc.
+            updated_lines.append(line)
             updated_lines.append(new_url)
             replaced = True
-            # Saute l'ancienne ligne d'URL si présente
             if i + 1 < len(lines) and not lines[i + 1].startswith("#"):
                 i += 1
         else:
@@ -79,13 +102,11 @@ def update_m3u(m3u_file: Path, channel_name: str, group_title: str, new_url: str
 
 
 def main() -> None:
-    html = fetch_html(PAGE_URL)
-    stream_url = extract_stream_url(html, PAGE_URL)
-
+    stream_url = extract_stream_url(PAGE_URL)
     if not stream_url:
         raise RuntimeError(
-            "Aucun lien .m3u8 trouvé dans le HTML brut. "
-            "Le lecteur charge peut-être le flux via JavaScript ou une iframe."
+            "Toujours aucun lien .m3u8 trouvé : le lien est probablement "
+            "généré par JavaScript dans le navigateur ou bloqué sur l'IP du runner."
         )
 
     update_m3u(M3U_PATH, CHANNEL_NAME, GROUP_TITLE, stream_url)
