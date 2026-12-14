@@ -48,31 +48,24 @@ def find_all_m3u8(text: str, base_url: str) -> list[str]:
     return results
 
 
-def debug_page_structure(html: str, page_url: str) -> None:
-    print(f"Taille du HTML reçu : {len(html)} caractères")
-
-    iframes = re.findall(r"""<iframe[^>]*>.*?</iframe>|<iframe[^>]*/?>""", html, flags=re.IGNORECASE | re.DOTALL)
-    print(f"Balises <iframe> trouvées ({len(iframes)}) :")
-    for tag in iframes[:10]:
-        print("  ", re.sub(r"\s+", " ", tag)[:220])
-
-    scripts_src = re.findall(r"""<script[^>]+src=["']([^"']+)["']""", html, flags=re.IGNORECASE)
-    print(f"Scripts externes ({len(scripts_src)}) :")
-    for src in scripts_src[:15]:
-        print("  ", urllib.parse.urljoin(page_url, html_lib.unescape(src)))
-
-    interesting_urls = re.findall(
-        r"""https?://[^\s"'<>\\]+(?:m3u8|\.ts|player|embed|stream|hls|tv|samira|elahmad)[^\s"'<>\\]*""",
-        html_lib.unescape(html).replace("\\/", "/"),
-        flags=re.IGNORECASE,
+def inspect_iframe_details(iframe_url: str, iframe_html: str) -> None:
+    print(f"--- Détails iframe ({len(iframe_html)} car.) : {iframe_url} ---")
+    scripts_src = re.findall(
+        r"""<script[^>]+src=["']([^"']+)["']""", iframe_html, flags=re.IGNORECASE
     )
-    unique_urls: list[str] = []
-    for u in interesting_urls:
-        if u not in unique_urls:
-            unique_urls.append(u)
-    print(f"URLs liées au lecteur/flux repérées ({len(unique_urls)}) :")
-    for u in unique_urls[:20]:
-        print("  ", u)
+    for src in scripts_src:
+        print("  Script src :", urllib.parse.urljoin(iframe_url, html_lib.unescape(src)))
+
+    inline_scripts = re.findall(
+        r"""<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>""",
+        iframe_html,
+        flags=re.IGNORECASE | re.DOTALL,
+    )
+    print(f"  Scripts inline : {len(inline_scripts)}")
+    for idx, block in enumerate(inline_scripts[:5], start=1):
+        compact = re.sub(r"\s+", " ", block).strip()
+        if compact:
+            print(f"  Inline #{idx} :", compact[:300])
 
 
 def extract_stream_url(page_url: str, keyword: str) -> str | None:
@@ -89,6 +82,7 @@ def extract_stream_url(page_url: str, keyword: str) -> str | None:
         try:
             iframe_html, iframe_status = fetch_html(iframe_url, referer=page_url)
             print(f"HTTP {iframe_status} sur iframe {iframe_url}")
+            inspect_iframe_details(iframe_url, iframe_html)
             for u in find_all_m3u8(iframe_html, iframe_url):
                 if u not in candidates:
                     candidates.append(u)
@@ -103,7 +97,6 @@ def extract_stream_url(page_url: str, keyword: str) -> str | None:
         if keyword.lower() in url.lower():
             return url
 
-    debug_page_structure(html, page_url)
     return None
 
 
@@ -145,7 +138,7 @@ def main() -> None:
     if not stream_url:
         raise RuntimeError(
             f"Aucun flux correspondant à '{STREAM_KEYWORD}' trouvé. "
-            "Consultez les informations de diagnostic affichées ci-dessus."
+            "L'URL du flux est probablement générée après exécution JavaScript."
         )
 
     update_m3u(M3U_PATH, CHANNEL_NAME, GROUP_TITLE, stream_url)
