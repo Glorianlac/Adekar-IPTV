@@ -1,37 +1,13 @@
-name: Update Adekar IPTV Playlist
+name: Keep Adekar IPTV Playlist
 
 on:
-  schedule:
-    - cron: "0 */4 * * *" # Exécution automatique toutes les 4 heures
-  workflow_dispatch: # Exécution manuelle à la demande
-
-permissions:
-  contents: write
+  workflow_dispatch:
 
 jobs:
-  build:
+  check:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-
-      - name: Install yt-dlp
-        run: pip install -U yt-dlp
-
-      - name: Generate adekar.m3u
-        run: python update.py
-
-      - name: Commit and push adekar.m3u
-        run: |
-          git config --local user.email "github-actions[bot]@users.noreply.github.com"
-          git config --local user.name "github-actions[bot]"
-          git add adekar.m3u
-          if ! git diff --staged --quiet; then
-            git commit -m "Update adekar.m3u"
-            git push
-          fi
+      - name: Verify playlist
+        run: cat adekar.m3u
