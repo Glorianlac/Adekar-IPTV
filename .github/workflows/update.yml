@@ -1,23 +1,35 @@
-name: Adekar IPTV Playlist Check
+name: Update Adekar IPTV Playlist
 
 on:
   schedule:
-    - cron: "0 */12 * * *"
+    - cron: "0 */6 * * *"
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
-  validate:
+  update-playlist:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Validate adekar.m3u
+      - name: Verify adekar.m3u format
         run: |
           test -f adekar.m3u
           grep -q "^#EXTM3U" adekar.m3u
           grep -q "^#EXTINF:-1" adekar.m3u
-          echo "adekar.m3u est valide et prêt pour Televizo."
+          echo "Playlist structure OK."
+
+      - name: Commit and push if updated
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add adekar.m3u
+          if ! git diff --staged --quiet; then
+            git commit -m "Update adekar.m3u"
+            git push
+          else
+            echo "No changes to push."
+          fi
