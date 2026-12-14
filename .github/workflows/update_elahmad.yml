@@ -1,35 +1,34 @@
-name: Update Adekar IPTV Playlist
+name: Update Elahmad Stream
 
 on:
   schedule:
-    - cron: "0 */6 * * *"
+    - cron: "*/25 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  update-playlist:
+  update-stream:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Verify adekar.m3u format
-        run: |
-          test -f adekar.m3u
-          grep -q "^#EXTM3U" adekar.m3u
-          grep -q "^#EXTINF:-1" adekar.m3u
-          echo "Playlist structure OK."
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
 
-      - name: Commit and push if updated
+      - name: Run update script
+        run: python update_elahmad.py
+
+      - name: Commit and push M3U changes
         run: |
-          git config --local user.email "github-actions[bot]@users.noreply.github.com"
-          git config --local user.name "github-actions[bot]"
-          git add adekar.m3u
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add playlist.m3u
           if ! git diff --staged --quiet; then
-            git commit -m "Update adekar.m3u"
+            git commit -m "Update Programme national stream URL"
             git push
-          else
-            echo "No changes to push."
           fi
