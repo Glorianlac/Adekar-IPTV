@@ -2,7 +2,7 @@ name: Update TV Playlist
 
 on:
   schedule:
-    - cron: "0 */6 * * *"   # toutes les 6 heures
+    - cron: "*/10 * * * *"   # toutes les 10 minutes
   workflow_dispatch:          # permet de le lancer manuellement
 
 permissions:
