@@ -1,40 +1,35 @@
-name: Update Elahmad Stream
+name: Update TV Playlist
 
 on:
   schedule:
-    - cron: "*/25 * * * *"
-  workflow_dispatch:
+    - cron: "0 */6 * * *"   # toutes les 6 heures
+  workflow_dispatch:          # permet de le lancer manuellement
 
 permissions:
   contents: write
 
 jobs:
-  update-stream:
+  update:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up Python
+      - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.11"
 
-      - name: Install Playwright and Chromium
-        run: |
-          pip install playwright
-          playwright install chromium
-          playwright install-deps chromium
+      - name: Install dependencies
+        run: pip install requests
 
       - name: Run update script
-        run: python update_elahmad.py
+        run: python updateTV.py
 
-      - name: Commit and push M3U changes
+      - name: Commit and push if changed
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add adekar.m3u
-          if ! git diff --staged --quiet; then
-            git commit -m "Update Samira TV stream URL"
-            git push
-          fi
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add playlist.m3u
+          git diff --cached --quiet || git commit -m "Mise à jour automatique des flux [skip ci]"
+          git push
