@@ -1,3 +1,4 @@
 
-#EXTM3U#EXTINF:-1 tvg-logo="https://upload.wikimedia.org_2016.svg.png" tvg-country="France" group-title="Documentaire", NATIONAL GEOGRAPHIC
+#EXTM3U
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org_2016.svg.png" tvg-country="France" group-title="Documentaire", NATIONAL GEOGRAPHIC
 https://sv1.data-stream.top/3b0b6b13fa43d64aa7cb2bef5fcff1c4a2281de2e890f642567f61102049c2da/hls/natgeo.m3u8
