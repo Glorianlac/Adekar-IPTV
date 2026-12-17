@@ -1,3 +1,5 @@
 #EXTM3U
 #EXTINF:-1 tvg-id="" group-title="Doc+",NATIONAL GEOGRAPHIC
-https://sv1.data-stream.top/be2620d765ac57ca5dc7edc97b0210b474d14fe3f79ca3675421f9024c973c7f/hls/natgeo.m3u8
+#EXTVLCOPT:http-referrer=https://www.stream4free.tv/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
+https://sv1.data-stream.top/0bd14cf3534dd1b9f8b660d3ebb97fe39d8fa6d39acf34a2c44519d822e53d1d/hls/natgeo.m3u8
