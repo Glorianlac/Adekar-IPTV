@@ -29,7 +29,11 @@ jobs:
       - name: Commit and push if changed
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add playlist.m3u
-          git diff --cached --quiet || git commit -m "Mise à jour automatique des flux [skip ci]"
-          git push
+          if ! git diff --cached --quiet; then
+            git commit -m "Mise à jour automatique des flux [skip ci]"
+            git push
+          else
+            echo "Aucun changement détecté dans playlist.m3u"
+          fi
