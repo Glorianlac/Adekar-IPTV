@@ -64,7 +64,7 @@ CHANNEL_PAGES = {
 
 
 def parse_playlist(content):
-    """Retourne la liste des entrées (meta, url) en conservant l'ordre et les balises."""
+    """Retourne la liste des entrées (meta, url) en gardant les métadonnées intactes."""
     lines = content.splitlines()
     entries = []
     i = 0
@@ -131,22 +131,27 @@ def resolve_slug(channel_name):
 
 
 def extract_m3u8_candidates(html):
-    """Extrait les URLs .m3u8 depuis les balises <source> puis depuis le reste du HTML."""
+    """Extrait en priorité les URLs .m3u8 des balises <source type='application/x-mpegURL'>."""
     candidates = []
     seen = set()
 
-    source_matches = re.findall(
-        r'<source[^>]+src=["\']([^"\']+\.m3u8[^"\']*)["\']',
+    mpegurl_sources = re.findall(
+        r'<source\b(?=[^>]*\btype=["\']application/x-mpegURL["\'])[^>]*\bsrc=["\']([^"\']+\.m3u8[^"\']*)["\']',
         html,
         flags=re.IGNORECASE,
     )
-    fallback_matches = re.findall(
+    any_sources = re.findall(
+        r'<source\b[^>]*\bsrc=["\']([^"\']+\.m3u8[^"\']*)["\']',
+        html,
+        flags=re.IGNORECASE,
+    )
+    fallback_urls = re.findall(
         r'https?://[^\s"\'<>]+\.m3u8[^\s"\'<>]*',
         html,
         flags=re.IGNORECASE,
     )
 
-    for raw_url in source_matches + fallback_matches:
+    for raw_url in mpegurl_sources + any_sources + fallback_urls:
         clean_url = raw_url.strip().replace("&amp;", "&")
         if clean_url and clean_url not in seen:
             seen.add(clean_url)
@@ -166,6 +171,7 @@ def get_fresh_url(channel_name):
             return None
 
         candidates = extract_m3u8_candidates(r.text)
+        print(f"  [DEBUG] Candidats trouvés sur {url} : {candidates}")
         if not candidates:
             print(f"  [!] Aucun lien .m3u8 trouvé dans le HTML de {url}")
             return None
