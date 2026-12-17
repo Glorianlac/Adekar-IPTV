@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-updateTV.py - Met à jour automatiquement playlist.m3u.
-Récupère les nouveaux liens .m3u8 depuis stream4free.tv quand un flux expire
-et ajoute les options Referer / User-Agent pour les lecteurs compatibles.
+updateTV.py - Mise à jour automatique de playlist.m3u depuis stream4free.tv.
+Conserve l'ordre des chaînes et les métadonnées existantes.
 """
 
 import re
 import sys
+from urllib.parse import urljoin
 import requests
 
 PLAYLIST = "playlist.m3u"
@@ -68,7 +68,7 @@ CHANNEL_PAGES = {
 
 
 def parse_playlist(content):
-    """Retourne la liste des entrées (meta, url) en conservant l'ordre et les balises."""
+    """Retourne les entrées (meta, url) en conservant l'ordre et les balises."""
     lines = content.splitlines()
     entries = []
     i = 0
@@ -90,7 +90,7 @@ def parse_playlist(content):
 
 
 def ensure_vlc_headers(meta):
-    """Ajoute #EXTVLCOPT:http-referrer et #EXTVLCOPT:http-user-agent s'ils sont absents."""
+    """Ajoute #EXTVLCOPT:http-referrer et #EXTVLCOPT:http-user-agent s'ils manquent."""
     existing = set(meta)
     ref_opt = f"#EXTVLCOPT:http-referrer={REFERRER}"
     ua_opt = f"#EXTVLCOPT:http-user-agent={USER_AGENT}"
@@ -101,7 +101,7 @@ def ensure_vlc_headers(meta):
 
 
 def get_channel_name(entry):
-    """Nom de chaîne = texte après la dernière virgule de la ligne #EXTINF."""
+    """Extrait le nom de chaîne après la dernière virgule de #EXTINF."""
     for line in entry["meta"]:
         if line.startswith("#EXTINF"):
             return line.split(",")[-1].strip()
@@ -115,18 +115,35 @@ def normalize_channel_name(name):
     return re.sub(r"\s+", " ", cleaned).strip()
 
 
+def check_first_media_uri(playlist_url, m3u8_text):
+    """Vérifie rapidement si la première sous-playlist ou le premier segment est accessible."""
+    for raw_line in m3u8_text.splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#"):
+            continue
+        media_url = urljoin(playlist_url, line)
+        try:
+            r = requests.get(media_url, headers=STREAM_HEADERS, stream=True, timeout=STREAM_TIMEOUT)
+            r.close()
+            return r.status_code == 200
+        except requests.RequestException:
+            return False
+    return False
+
+
 def is_stream_alive(url):
-    """Vérifie que le flux répond et ressemble à un flux HLS."""
+    """Vérifie que le .m3u8 répond et que son premier média/sous-flux est joignable."""
     try:
         r = requests.get(url, headers=STREAM_HEADERS, timeout=STREAM_TIMEOUT)
         content_type = r.headers.get("Content-Type", "").lower()
-        if r.status_code == 200 and (
+        looks_like_hls = (
             "#EXTM3U" in r.text
             or "#EXT-X-STREAM-INF" in r.text
             or "mpegurl" in content_type
             or "m3u" in content_type
-        ):
-            return True
+        )
+        if r.status_code == 200 and looks_like_hls:
+            return check_first_media_uri(url, r.text)
     except requests.RequestException:
         pass
     return False
@@ -195,7 +212,7 @@ def get_fresh_url(channel_name):
             if is_stream_alive(candidate):
                 return candidate
 
-        print(f"  [!] {len(candidates)} lien(s) trouvé(s) mais aucun n'a répondu comme flux HLS valide")
+        print(f"  [!] {len(candidates)} lien(s) trouvé(s) mais aucun flux/segment n'a répondu")
     except requests.RequestException as e:
         print(f"  [!] Erreur sur {url} : {e}")
     return None
