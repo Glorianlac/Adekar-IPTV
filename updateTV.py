@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-updateTV.py - Mise à jour automatique de playlist.m3u depuis stream4free.tv.
-Conserve l'ordre des chaînes et les métadonnées existantes.
+updateTV.py - Surveille et met à jour automatiquement playlist.m3u depuis stream4free.tv.
+Conserve les flux valides, remplace uniquement ceux qui sont morts/expirés,
+et préserve l'ordre de la playlist ainsi que les métadonnées existantes.
 """
 
 import re
 import sys
-from urllib.parse import urljoin
 import requests
 
 PLAYLIST = "playlist.m3u"
@@ -115,24 +115,8 @@ def normalize_channel_name(name):
     return re.sub(r"\s+", " ", cleaned).strip()
 
 
-def check_first_media_uri(playlist_url, m3u8_text):
-    """Vérifie rapidement si la première sous-playlist ou le premier segment est accessible."""
-    for raw_line in m3u8_text.splitlines():
-        line = raw_line.strip()
-        if not line or line.startswith("#"):
-            continue
-        media_url = urljoin(playlist_url, line)
-        try:
-            r = requests.get(media_url, headers=STREAM_HEADERS, stream=True, timeout=STREAM_TIMEOUT)
-            r.close()
-            return r.status_code == 200
-        except requests.RequestException:
-            return False
-    return False
-
-
 def is_stream_alive(url):
-    """Vérifie que le .m3u8 répond et que son premier média/sous-flux est joignable."""
+    """Vérifie que le flux répond en 200 OK avec un contenu HLS valide."""
     try:
         r = requests.get(url, headers=STREAM_HEADERS, timeout=STREAM_TIMEOUT)
         content_type = r.headers.get("Content-Type", "").lower()
@@ -143,7 +127,7 @@ def is_stream_alive(url):
             or "m3u" in content_type
         )
         if r.status_code == 200 and looks_like_hls:
-            return check_first_media_uri(url, r.text)
+            return True
     except requests.RequestException:
         pass
     return False
@@ -194,7 +178,7 @@ def extract_m3u8_candidates(html):
 
 
 def get_fresh_url(channel_name):
-    """Récupère le nouveau lien .m3u8 depuis la page de la chaîne sur stream4free."""
+    """Récupère un nouveau lien .m3u8 depuis stream4free quand un flux est mort."""
     slug = resolve_slug(channel_name)
     url = f"{BASE_URL}/{slug}"
     try:
@@ -212,7 +196,7 @@ def get_fresh_url(channel_name):
             if is_stream_alive(candidate):
                 return candidate
 
-        print(f"  [!] {len(candidates)} lien(s) trouvé(s) mais aucun flux/segment n'a répondu")
+        print(f"  [!] {len(candidates)} lien(s) trouvé(s) mais aucun n'a répondu comme flux HLS valide")
     except requests.RequestException as e:
         print(f"  [!] Erreur sur {url} : {e}")
     return None
@@ -239,9 +223,9 @@ def main():
         name = get_channel_name(entry)
         print(f"[i] Test : {name}")
         if is_stream_alive(entry["url"]):
-            print("  [OK] Flux valide")
+            print("  [OK] Flux actif, conservé")
         else:
-            print("  [X] Flux expiré, recherche d'un nouveau lien...")
+            print("  [X] Flux mort ou expiré, recherche d'un nouveau lien...")
             new_url = get_fresh_url(name)
             if new_url:
                 print(f"  [OK] Nouveau flux : {new_url}")
