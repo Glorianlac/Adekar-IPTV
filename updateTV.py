@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-updateTV.py - Surveille et met à jour automatiquement playlist.m3u depuis stream4free.tv.
-Conserve les flux valides, remplace uniquement ceux qui sont morts/expirés,
-et préserve l'ordre de la playlist ainsi que les métadonnées existantes.
+updateTV.py - Extrait l'URL exacte de <source src="..."> depuis le HTML (view-source)
+de stream4free.tv lorsque le flux actuel est mort, sans modifier les chaînes actives.
 """
 
 import re
@@ -89,17 +88,6 @@ def parse_playlist(content):
     return entries
 
 
-def ensure_vlc_headers(meta):
-    """Ajoute #EXTVLCOPT:http-referrer et #EXTVLCOPT:http-user-agent s'ils manquent."""
-    existing = set(meta)
-    ref_opt = f"#EXTVLCOPT:http-referrer={REFERRER}"
-    ua_opt = f"#EXTVLCOPT:http-user-agent={USER_AGENT}"
-    if ref_opt not in existing:
-        meta.append(ref_opt)
-    if ua_opt not in existing:
-        meta.append(ua_opt)
-
-
 def get_channel_name(entry):
     """Extrait le nom de chaîne après la dernière virgule de #EXTINF."""
     for line in entry["meta"]:
@@ -120,13 +108,12 @@ def is_stream_alive(url):
     try:
         r = requests.get(url, headers=STREAM_HEADERS, timeout=STREAM_TIMEOUT)
         content_type = r.headers.get("Content-Type", "").lower()
-        looks_like_hls = (
+        if r.status_code == 200 and (
             "#EXTM3U" in r.text
             or "#EXT-X-STREAM-INF" in r.text
             or "mpegurl" in content_type
             or "m3u" in content_type
-        )
-        if r.status_code == 200 and looks_like_hls:
+        ):
             return True
     except requests.RequestException:
         pass
@@ -147,38 +134,20 @@ def resolve_slug(channel_name):
     return re.sub(r"[^a-z0-9]+", "-", base_for_slug.lower()).strip("-")
 
 
-def extract_m3u8_candidates(html):
-    """Extrait en priorité les URLs .m3u8 des balises <source type='application/x-mpegURL'>."""
-    candidates = []
-    seen = set()
-
-    mpegurl_sources = re.findall(
-        r'<source\b(?=[^>]*\btype=["\']application/x-mpegURL["\'])[^>]*\bsrc=["\']([^"\']+\.m3u8[^"\']*)["\']',
-        html,
-        flags=re.IGNORECASE,
-    )
-    any_sources = re.findall(
+def extract_view_source_url(html):
+    """Extrait exactement la valeur src="..." de la balise <source> dans le HTML brut."""
+    match = re.search(
         r'<source\b[^>]*\bsrc=["\']([^"\']+\.m3u8[^"\']*)["\']',
         html,
         flags=re.IGNORECASE,
     )
-    fallback_urls = re.findall(
-        r'https?://[^\s"\'<>]+\.m3u8[^\s"\'<>]*',
-        html,
-        flags=re.IGNORECASE,
-    )
-
-    for raw_url in mpegurl_sources + any_sources + fallback_urls:
-        clean_url = raw_url.strip().replace("&amp;", "&")
-        if clean_url and clean_url not in seen:
-            seen.add(clean_url)
-            candidates.append(clean_url)
-
-    return candidates
+    if match:
+        return match.group(1).strip().replace("&amp;", "&")
+    return None
 
 
 def get_fresh_url(channel_name):
-    """Récupère un nouveau lien .m3u8 depuis stream4free quand un flux est mort."""
+    """Récupère l'URL exacte de <source src="..."> depuis la page stream4free."""
     slug = resolve_slug(channel_name)
     url = f"{BASE_URL}/{slug}"
     try:
@@ -187,16 +156,15 @@ def get_fresh_url(channel_name):
             print(f"  [!] HTTP {r.status_code} sur {url}")
             return None
 
-        candidates = extract_m3u8_candidates(r.text)
-        if not candidates:
-            print(f"  [!] Aucun lien .m3u8 trouvé dans le HTML de {url}")
+        src_url = extract_view_source_url(r.text)
+        if not src_url:
+            print(f"  [!] Aucune balise <source src='...m3u8'> trouvée dans {url}")
             return None
 
-        for candidate in candidates:
-            if is_stream_alive(candidate):
-                return candidate
+        if is_stream_alive(src_url):
+            return src_url
 
-        print(f"  [!] {len(candidates)} lien(s) trouvé(s) mais aucun n'a répondu comme flux HLS valide")
+        print(f"  [!] URL trouvée mais non active : {src_url}")
     except requests.RequestException as e:
         print(f"  [!] Erreur sur {url} : {e}")
     return None
@@ -225,15 +193,14 @@ def main():
         if is_stream_alive(entry["url"]):
             print("  [OK] Flux actif, conservé")
         else:
-            print("  [X] Flux mort ou expiré, recherche d'un nouveau lien...")
+            print("  [X] Flux mort, récupération depuis view-source...")
             new_url = get_fresh_url(name)
             if new_url:
                 print(f"  [OK] Nouveau flux : {new_url}")
                 entry["url"] = new_url
-                ensure_vlc_headers(entry["meta"])
                 updated += 1
             else:
-                print("  [!] Aucun nouveau flux fonctionnel trouvé")
+                print("  [!] Aucun flux actif trouvé")
                 dead.append(name)
 
     out = ["#EXTM3U"]
