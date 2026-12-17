@@ -2,7 +2,8 @@
 # -*- coding: utf-8 -*-
 """
 updateTV.py - Met à jour automatiquement playlist.m3u.
-Récupère les nouveaux liens .m3u8 depuis stream4free.tv quand un flux expire.
+Récupère les nouveaux liens .m3u8 depuis stream4free.tv quand un flux expire
+et ajoute les options Referer / User-Agent pour les lecteurs compatibles.
 """
 
 import re
@@ -12,20 +13,23 @@ import requests
 PLAYLIST = "playlist.m3u"
 BASE_URL = "https://www.stream4free.tv"
 
+USER_AGENT = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) "
+    "Chrome/124.0.0.0 Safari/537.36"
+)
+REFERRER = "https://www.stream4free.tv/"
+
 HEADERS = {
-    "User-Agent": (
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-        "AppleWebKit/537.36 (KHTML, like Gecko) "
-        "Chrome/124.0.0.0 Safari/537.36"
-    ),
-    "Referer": "https://www.stream4free.tv/",
+    "User-Agent": USER_AGENT,
+    "Referer": REFERRER,
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
     "Accept-Language": "fr-FR,fr;q=0.9,en-US;q=0.8,en;q=0.7",
 }
 
 STREAM_HEADERS = {
-    "User-Agent": HEADERS["User-Agent"],
-    "Referer": "https://www.stream4free.tv/",
+    "User-Agent": USER_AGENT,
+    "Referer": REFERRER,
     "Origin": "https://www.stream4free.tv",
 }
 
@@ -64,7 +68,7 @@ CHANNEL_PAGES = {
 
 
 def parse_playlist(content):
-    """Retourne la liste des entrées (meta, url) en gardant les métadonnées intactes."""
+    """Retourne la liste des entrées (meta, url) en conservant l'ordre et les balises."""
     lines = content.splitlines()
     entries = []
     i = 0
@@ -85,10 +89,22 @@ def parse_playlist(content):
     return entries
 
 
+def ensure_vlc_headers(meta):
+    """Ajoute #EXTVLCOPT:http-referrer et #EXTVLCOPT:http-user-agent s'ils sont absents."""
+    existing = set(meta)
+    ref_opt = f"#EXTVLCOPT:http-referrer={REFERRER}"
+    ua_opt = f"#EXTVLCOPT:http-user-agent={USER_AGENT}"
+    if ref_opt not in existing:
+        meta.append(ref_opt)
+    if ua_opt not in existing:
+        meta.append(ua_opt)
+
+
 def get_channel_name(entry):
     """Nom de chaîne = texte après la dernière virgule de la ligne #EXTINF."""
-    if entry["meta"]:
-        return entry["meta"][-1].split(",")[-1].strip()
+    for line in entry["meta"]:
+        if line.startswith("#EXTINF"):
+            return line.split(",")[-1].strip()
     return ""
 
 
@@ -171,7 +187,6 @@ def get_fresh_url(channel_name):
             return None
 
         candidates = extract_m3u8_candidates(r.text)
-        print(f"  [DEBUG] Candidats trouvés sur {url} : {candidates}")
         if not candidates:
             print(f"  [!] Aucun lien .m3u8 trouvé dans le HTML de {url}")
             return None
@@ -214,6 +229,7 @@ def main():
             if new_url:
                 print(f"  [OK] Nouveau flux : {new_url}")
                 entry["url"] = new_url
+                ensure_vlc_headers(entry["meta"])
                 updated += 1
             else:
                 print("  [!] Aucun nouveau flux fonctionnel trouvé")
