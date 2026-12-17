@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-updateTV.py - Met à jour automatiquement playlist.m3u
+updateTV.py - Met à jour automatiquement playlist.m3u.
 Récupère les nouveaux liens .m3u8 depuis stream4free.tv quand un flux expire.
 """
 
@@ -13,17 +13,24 @@ PLAYLIST = "playlist.m3u"
 BASE_URL = "https://www.stream4free.tv"
 
 HEADERS = {
-    "User-Agent": ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                   "AppleWebKit/537.36 (KHTML, like Gecko) "
-                   "Chrome/124.0.0.0 Safari/537.36"),
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/124.0.0.0 Safari/537.36"
+    ),
     "Referer": "https://www.stream4free.tv/",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "fr-FR,fr;q=0.9,en-US;q=0.8,en;q=0.7",
 }
 
-# Timeout pour tester un flux (secondes)
+STREAM_HEADERS = {
+    "User-Agent": HEADERS["User-Agent"],
+    "Referer": "https://www.stream4free.tv/",
+    "Origin": "https://www.stream4free.tv",
+}
+
 STREAM_TIMEOUT = 10
 
-# Mapping nom de chaîne -> page sur stream4free.tv
-# Ajoutez ici vos chaînes si elles ne sont pas détectées automatiquement
 CHANNEL_PAGES = {
     "NATIONAL GEOGRAPHIC": "national-geographic",
     "TF1": "tf1-live-streaming",
@@ -57,14 +64,13 @@ CHANNEL_PAGES = {
 
 
 def parse_playlist(content):
-    """Retourne la liste des entrées (ligne #EXTINF, url) en gardant le texte brut."""
+    """Retourne la liste des entrées (meta, url) en conservant l'ordre et les balises."""
     lines = content.splitlines()
     entries = []
     i = 0
     while i < len(lines):
         line = lines[i].strip()
         if line.startswith("#EXTINF"):
-            # rassembler toutes les lignes # entre EXTINF et l'URL
             block = [line]
             j = i + 1
             while j < len(lines) and (not lines[j].strip() or lines[j].strip().startswith("#")):
@@ -86,33 +92,89 @@ def get_channel_name(entry):
     return ""
 
 
+def normalize_channel_name(name):
+    """Nettoie les tags courants pour retrouver le slug de la chaîne."""
+    cleaned = re.sub(r"\[[^\]]*\]|\([^\)]*\)", " ", name.upper())
+    cleaned = re.sub(r"\b(FHD|UHD|4K|HD|SD|FR|VF|VOSTFR|LIVE|1080P|720P)\b", " ", cleaned)
+    return re.sub(r"\s+", " ", cleaned).strip()
+
+
 def is_stream_alive(url):
     """Vérifie que le flux répond et ressemble à un flux HLS."""
     try:
-        r = requests.get(url, headers=HEADERS, timeout=STREAM_TIMEOUT)
-        if r.status_code == 200 and ("#EXTM3U" in r.text or "m3u" in r.headers.get("Content-Type", "")):
+        r = requests.get(url, headers=STREAM_HEADERS, timeout=STREAM_TIMEOUT)
+        content_type = r.headers.get("Content-Type", "").lower()
+        if r.status_code == 200 and (
+            "#EXTM3U" in r.text
+            or "#EXT-X-STREAM-INF" in r.text
+            or "mpegurl" in content_type
+            or "m3u" in content_type
+        ):
             return True
     except requests.RequestException:
         pass
     return False
 
 
+def resolve_slug(channel_name):
+    """Retrouve le slug de page pour un nom de chaîne."""
+    upper_name = channel_name.upper().strip()
+    if upper_name in CHANNEL_PAGES:
+        return CHANNEL_PAGES[upper_name]
+
+    normalized = normalize_channel_name(channel_name)
+    if normalized in CHANNEL_PAGES:
+        return CHANNEL_PAGES[normalized]
+
+    base_for_slug = normalized or channel_name.lower()
+    return re.sub(r"[^a-z0-9]+", "-", base_for_slug.lower()).strip("-")
+
+
+def extract_m3u8_candidates(html):
+    """Extrait les URLs .m3u8 depuis les balises <source> puis depuis le reste du HTML."""
+    candidates = []
+    seen = set()
+
+    source_matches = re.findall(
+        r'<source[^>]+src=["\']([^"\']+\.m3u8[^"\']*)["\']',
+        html,
+        flags=re.IGNORECASE,
+    )
+    fallback_matches = re.findall(
+        r'https?://[^\s"\'<>]+\.m3u8[^\s"\'<>]*',
+        html,
+        flags=re.IGNORECASE,
+    )
+
+    for raw_url in source_matches + fallback_matches:
+        clean_url = raw_url.strip().replace("&amp;", "&")
+        if clean_url and clean_url not in seen:
+            seen.add(clean_url)
+            candidates.append(clean_url)
+
+    return candidates
+
+
 def get_fresh_url(channel_name):
     """Récupère le nouveau lien .m3u8 depuis la page de la chaîne sur stream4free."""
-    slug = CHANNEL_PAGES.get(channel_name.upper())
-    if not slug:
-        # tentative de deviner le slug à partir du nom
-        slug = re.sub(r"[^a-z0-9]+", "-", channel_name.lower()).strip("-")
+    slug = resolve_slug(channel_name)
     url = f"{BASE_URL}/{slug}"
     try:
         r = requests.get(url, headers=HEADERS, timeout=STREAM_TIMEOUT)
         if r.status_code != 200:
-            print(f"  [!] Page introuvable : {url}")
+            print(f"  [!] HTTP {r.status_code} sur {url}")
             return None
-        # le lien m3u8 apparait comme "Video 1" dans la page
-        match = re.search(r"https://[\w./-]+\.m3u8", r.text)
-        if match:
-            return match.group(0)
+
+        candidates = extract_m3u8_candidates(r.text)
+        if not candidates:
+            print(f"  [!] Aucun lien .m3u8 trouvé dans le HTML de {url}")
+            return None
+
+        for candidate in candidates:
+            if is_stream_alive(candidate):
+                return candidate
+
+        print(f"  [!] {len(candidates)} lien(s) trouvé(s) mais aucun n'a répondu comme flux HLS valide")
     except requests.RequestException as e:
         print(f"  [!] Erreur sur {url} : {e}")
     return None
@@ -143,7 +205,7 @@ def main():
         else:
             print("  [X] Flux expiré, recherche d'un nouveau lien...")
             new_url = get_fresh_url(name)
-            if new_url and is_stream_alive(new_url):
+            if new_url:
                 print(f"  [OK] Nouveau flux : {new_url}")
                 entry["url"] = new_url
                 updated += 1
@@ -151,11 +213,11 @@ def main():
                 print("  [!] Aucun nouveau flux fonctionnel trouvé")
                 dead.append(name)
 
-    # réécriture du fichier
     out = ["#EXTM3U"]
     for entry in entries:
         out.extend(entry["meta"])
         out.append(entry["url"])
+
     with open(PLAYLIST, "w", encoding="utf-8") as f:
         f.write("\n".join(out) + "\n")
 
