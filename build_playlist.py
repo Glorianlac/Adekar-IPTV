@@ -6,7 +6,7 @@ from resolvers import ResolverRegistry
 PLAYLIST_IN = "playlist.m3u"
 PLAYLIST_OUT = "playlist.m3u"
 CHANNELS_FILE = "channels.json"
-WORKER_BASE = "https://iptv-resolver.<ton-sous-domaine>.workers.dev"
+WORKER_BASE = "https://iptv-resolver.cyberasuskarim.workers.dev"
 
 
 def load_channels():
