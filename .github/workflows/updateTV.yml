@@ -3,10 +3,10 @@ name: Mise à jour playlist TV
 on:
   schedule:
     - cron: "0 */2 * * *"   # toutes les 2 heures (UTC)
-  workflow_dispatch:          # permet un lancement manuel depuis l'onglet Actions
+  workflow_dispatch:          # lancement manuel possible depuis l'onglet Actions
 
 permissions:
-  contents: write             # nécessaire pour pousser le commit
+  contents: write             # requis pour pousser le commit
 
 jobs:
   update-playlist:
@@ -16,7 +16,7 @@ jobs:
       - name: Checkout du dépôt
         uses: actions/checkout@v4
         with:
-          ref: main           # adapte si ta branche s'appelle master
+          ref: main            # mets "master" si ta branche par défaut est master
 
       - name: Installation de Python
         uses: actions/setup-python@v5
@@ -28,7 +28,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install requests
 
-      - name: Exécution du script updateTV.py
+      - name: Exécution du script
         run: python updateTV.py
 
       - name: Vérifier si la playlist a changé
