@@ -1,0 +1,26 @@
+{
+  "NATIONAL GEOGRAPHIC": {
+    "slug": "national-geographic",
+    "group": "Doc+",
+    "resolver": "stream4free",
+    "ttl": 90
+  },
+  "FRANCE 5": {
+    "slug": "france-5-live",
+    "group": "Doc+",
+    "resolver": "stream4free",
+    "ttl": 90
+  },
+  "ARTE": {
+    "slug": "arte",
+    "group": "Doc+",
+    "resolver": "stream4free",
+    "ttl": 90
+  },
+  "TF1": {
+    "slug": "tf1-live-streaming",
+    "group": "FR",
+    "resolver": "stream4free",
+    "ttl": 90
+  }
+}
