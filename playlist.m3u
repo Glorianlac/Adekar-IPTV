@@ -11,52 +11,27 @@ https://iptv-resolver.cyberasuskarim.workers.dev/stream/l-univers-et-ses-mystere
 #EXTVLCOPT:http-referrer=https://www.stream4free.tv/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
 https://iptv-resolver.cyberasuskarim.workers.dev/stream/nature-hd.m3u8
-
 #EXTINF:-1 tvg-id="" tvg-name="Au Cœur du Danger" tvg-logo="" group-title="Doc+",Au Cœur du Danger
 https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=https%3A%2F%2Fpb-k9hvrf5sk66ra.akamaized.net%2Fv1%2Fmanifest%2F3722c60a815c199d9c0ef36c5b73da68a62b09d1%2Fpb-k9hvrf5sk66ra%2F6dfdd353-7864-423f-90ac-b81e0ff54095%2F3.m3u8
-
 #EXTINF:-1 tvg-id="" tvg-name="Berbere TV" tvg-logo="" group-title="Doc+",Berbere TV
 https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=http%3A%2F%2Fedge01.cdn.omxx.net%2Flive%2Ffr%2Ffr%2Funit%2Fberbere_tv%2Ftracks-v1a1%2Fmono.ts.m3u8
-
 #EXTINF:-1 tvg-id="" tvg-name="Animaux" tvg-logo="" group-title="Doc+",Animaux
 https://iptv-resolver.cyberasuskarim.workers.dev/?url=https%3A%2F%2Fn-2-1.eu.cdn-redge.media%2Flivehls%2Foeu%2Fmt%2Flive%2Fanimaux%2Flive.livx%2Fplaylist.m3u8%3Fbitrate%3D5192000%26audioId%3D1%26videoId%3D4
-
 #EXTINF:-1 tvg-id="" tvg-name="France 2" tvg-logo="" group-title="Doc+",France 2
 https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=https%3A%2F%2Fn-5-1.eu.cdn-redge.media%2Flivehls%2Foeu%2Fmt%2Flive%2Ffrance_2%2Flive.livx%2Fplaylist.m3u8%3Fbitrate%3D8192000%26audioId%3D1%26videoId%3D0
-
 #EXTINF:-1 tvg-id="" tvg-name="France 3" tvg-logo="" group-title="Doc+",France 3
 https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=https%3A%2F%2Fn-5-2.eu.cdn-redge.media%2Flivehls%2Foeu%2Fmt%2Flive%2Ffrance_3%2Flive.livx%2Fplaylist.m3u8%3Fbitrate%3D5192000%26audioId%3D1%26videoId%3D4
-
 #EXTINF:-1 tvg-id="" tvg-name="France 4" tvg-logo="" group-title="Doc+",France 4
 https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=https%3A%2F%2Fn-2-1.eu.cdn-redge.media%2Flivehls%2Foeu%2Fmt%2Flive%2Ffrance_4%2Flive.livx%2Fplaylist.m3u8%3Fbitrate%3D5192000%26audioId%3D1%26videoId%3D4
-
 #EXTINF:-1 tvg-id="" tvg-name="France 5" tvg-logo="" group-title="Doc+",France 5
-https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=https%3A%2F%2Fn-2-2.eu.cdn-redge.media%2Flivehls%2Foeu%2Fmt%2Flive%2Ffrance_5%2Flive.livx%2Fplaylist.m3u8%3Fbitrate%3D3192000%26audioId%3D1%26videoId%3D8
-
+https://iptv-resolver.cyberasuskarim.workers.dev/stream/france-5-live.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Planete+" tvg-logo="" group-title="Doc+",Planete+
 https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=http%3A%2F%2Fedge01.cdn.omxx.net%2Flive%2Ffr%2Ffr%2Funit%2Fplanete%2Ftracks-v1a1%2Fmono.ts.m3u8
-
 #EXTINF:-1 tvg-id="" tvg-name="Planete+ Aventure" tvg-logo="" group-title="Doc+",Planete+ Aventure
 https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=http%3A%2F%2Fedge01.cdn.omxx.net%2Flive%2Ffr%2Ffr%2Funit%2Fplanete_a_e_hd%2Ftracks-v1a1%2Fmono.ts.m3u8
-
 #EXTINF:-1 tvg-id="" tvg-name="Planete+ Crime" tvg-logo="" group-title="Doc+",Planete+ Crime
 https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=http%3A%2F%2Fedge01.cdn.omxx.net%2Flive%2Ffr%2Ffr%2Funit%2Fplan_te_crime%2Ftracks-v1a1%2Fmono.ts.m3u8
-
 #EXTINF:-1 tvg-id="" tvg-name="Discovery Channel" tvg-logo="" group-title="Doc+",Discovery Channel
 https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=http%3A%2F%2Fedge01.cdn.omxx.net%2Flive%2Ffr%2Ffr%2Fdiscovery%2Fdiscovery_world%2Ftracks-v1%2Fmono.ts.m3u8
-
-
 #EXTINF:-1 tvg-id="" tvg-name="TV4 Tamazight" tvg-logo="" group-title="Algerie",TV4 Tamazight
 https://iptv-resolver.cyberasuskarim.workers.dev/elahmad/algeria4.m3u8
-
-
-
-
-
-
-
-
-
-
-
-
