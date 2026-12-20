@@ -13,4 +13,4 @@ https://iptv-resolver.cyberasuskarim.workers.dev/stream/l-univers-et-ses-mystere
 https://iptv-resolver.cyberasuskarim.workers.dev/stream/nature-hd.m3u8
 
 #EXTINF:-1 tvg-id="" tvg-name="Au Cœur du Danger" tvg-logo="" group-title="Doc+",Au Cœur du Danger
-https://iptv-resolver.cyberasuskarim.workers.dev/doubo/FR3900002FW.m3u8
+https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=https%3A%2F%2Fpb-k9hvrf5sk66ra.akamaized.net%2Fv1%2Fmanifest%2F3722c60a815c199d9c0ef36c5b73da68a62b09d1%2Fpb-k9hvrf5sk66ra%2F6dfdd353-7864-423f-90ac-b81e0ff54095%2F3.m3u8
