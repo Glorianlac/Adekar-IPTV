@@ -46,6 +46,10 @@ https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=http%3A%2F%2Fedge01.c
 https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=http%3A%2F%2Fedge01.cdn.omxx.net%2Flive%2Ffr%2Ffr%2Fdiscovery%2Fdiscovery_world%2Ftracks-v1%2Fmono.ts.m3u8
 
 
+#EXTINF:-1 tvg-id="" tvg-name="TV4 Tamazight" tvg-logo="" group-title="Algerie",TV4 Tamazight
+https://iptv-resolver.cyberasuskarim.workers.dev/elahmad/algeria4.m3u8
+
+
 
 
 
