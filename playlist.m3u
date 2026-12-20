@@ -11,3 +11,6 @@ https://iptv-resolver.cyberasuskarim.workers.dev/stream/l-univers-et-ses-mystere
 #EXTVLCOPT:http-referrer=https://www.stream4free.tv/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
 https://iptv-resolver.cyberasuskarim.workers.dev/stream/nature-hd.m3u8
+
+#EXTINF:-1 tvg-id="" tvg-name="Au Cœur du Danger" tvg-logo="" group-title="Doc+",Au Cœur du Danger
+https://iptv-resolver.cyberasuskarim.workers.dev/doubo/samsung-tv-plus-fr/FR3900002FW.m3u8
