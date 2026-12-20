@@ -42,6 +42,15 @@ https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=http%3A%2F%2Fedge01.c
 #EXTINF:-1 tvg-id="" tvg-name="Planete+ Crime" tvg-logo="" group-title="Doc+",Planete+ Crime
 https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=http%3A%2F%2Fedge01.cdn.omxx.net%2Flive%2Ffr%2Ffr%2Funit%2Fplan_te_crime%2Ftracks-v1a1%2Fmono.ts.m3u8
 
+#EXTINF:-1 tvg-id="" tvg-name="Discovery Channel" tvg-logo="" group-title="Doc+",Discovery Channel
+https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=http%3A%2F%2Fedge01.cdn.omxx.net%2Flive%2Ffr%2Ffr%2Fdiscovery%2Fdiscovery_world%2Ftracks-v1%2Fmono.ts.m3u8
+
+
+
+
+
+
+
 
 
 
