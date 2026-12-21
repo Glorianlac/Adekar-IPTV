@@ -21,14 +21,11 @@ https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=https%3A%2F%2Fn-5-2.e
 https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=https%3A%2F%2Fn-2-1.eu.cdn-redge.media%2Flivehls%2Foeu%2Fmt%2Flive%2Ffrance_4%2Flive.livx%2Fplaylist.m3u8%3Fbitrate%3D5192000%26audioId%3D1%26videoId%3D4
 #EXTINF:-1 tvg-id="" tvg-name="France 5" tvg-logo="" group-title="Doc+",France 5
 https://iptv-resolver.cyberasuskarim.workers.dev/stream/france-5-live.m3u8
-
 #EXTINF:-1 tvg-id="" tvg-name="M6 FR" tvg-logo="" group-title="Doc+",M6 FR
 #EXTVLCOPT:http-referrer=https://www.tvradiozap.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
 https://iptv-resolver.cyberasuskarim.workers.dev/proxy?url=https%3A%2F%2Fr.eu.cdn-redge.media%2Flivehls%2Foeu%2Fmt%2Flive%2Fm6_fr%2Flive.livx%2Fplaylist.m3u8
-
 #EXTINF:-1 tvg-id="" tvg-name="VASCO" tvg-logo="" group-title="Doc+",VASCO
 #EXTVLCOPT:http-referrer=https://www.tvradiozap.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
 https://iptv-resolver.cyberasuskarim.workers.dev/proxy?url=https%3A%2F%2Fedge13.vedge.infomaniak.com%2Flivecast%2Fik%3Abazikafrica%2Fchunklist_w1630387929.m3u8
-
