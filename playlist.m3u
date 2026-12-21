@@ -22,8 +22,8 @@ https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=https%3A%2F%2Fn-2-1.e
 #EXTINF:-1 tvg-id="" tvg-name="France 5" tvg-logo="" group-title="Doc+",France 5
 https://iptv-resolver.cyberasuskarim.workers.dev/stream/france-5-live.m3u8
 
-#EXTINF:-1 tvg-id="" group-title="Doc+",EDU TV
+#EXTINF:-1 tvg-id="" group-title="Doc+",Divers Docs
 #EXTVLCOPT:http-referrer=https://www.stream4free.tv/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
-https://iptv-resolver.cyberasuskarim.workers.dev/stream/dessousdescartes.m3u8
+https://iptv-resolver.cyberasuskarim.workers.dev/stream/divers-docs.m3u8
 
