@@ -25,5 +25,5 @@ https://iptv-resolver.cyberasuskarim.workers.dev/stream/france-5-live.m3u8
 #EXTINF:-1 tvg-id="" group-title="Doc+",EDU TV
 #EXTVLCOPT:http-referrer=https://www.stream4free.tv/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
-https://iptv-resolver.cyberasuskarim.workers.dev/stream/ddc.m3u8
+https://iptv-resolver.cyberasuskarim.workers.dev/stream/dessousdescartes.m3u8
 
