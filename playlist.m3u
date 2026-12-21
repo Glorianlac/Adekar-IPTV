@@ -22,8 +22,8 @@ https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=https%3A%2F%2Fn-2-1.e
 #EXTINF:-1 tvg-id="" tvg-name="France 5" tvg-logo="" group-title="Doc+",France 5
 https://iptv-resolver.cyberasuskarim.workers.dev/stream/france-5-live.m3u8
 
-#EXTINF:-1 tvg-id="" group-title="Doc+",Divers Docs
-#EXTVLCOPT:http-referrer=https://www.stream4free.tv/
+#EXTINF:-1 tvg-id="" tvg-name="M6 FR" tvg-logo="" group-title="Doc+",M6 FR
+#EXTVLCOPT:http-referrer=https://www.tvradiozap.com/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
-https://iptv-resolver.cyberasuskarim.workers.dev/stream/divers-docs.m3u8
+https://iptv-resolver.cyberasuskarim.workers.dev/proxy?url=https%3A%2F%2Fr.eu.cdn-redge.media%2Flivehls%2Foeu%2Fmt%2Flive%2Fm6_fr%2Flive.livx%2Fplaylist.m3u8
 
