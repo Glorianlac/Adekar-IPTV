@@ -88,27 +88,26 @@ async function getPlutoSession(env, forceRefresh = false) {
     return existing.data;
   }
 
-  const deviceId = crypto.randomUUID().replace(/-/g, "").slice(0, 24);
+  const deviceId = crypto.randomUUID();
   const sid = crypto.randomUUID();
 
   const bootUrl =
     `https://boot.pluto.tv/v4/start?appName=web&appVersion=9.20.0` +
     `&deviceVersion=122.0.0&deviceModel=web&deviceMake=chrome&deviceType=web` +
-    `&clientID=${deviceId}&deviceId=${deviceId}&sid=${sid}&serverSideAds=false`;
+    `&clientID=${encodeURIComponent(deviceId)}&deviceId=${encodeURIComponent(deviceId)}` +
+    `&sid=${encodeURIComponent(sid)}&serverSideAds=false`;
 
   const res = await fetch(bootUrl, {
     headers: {
       "user-agent":
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
       accept: "application/json, text/plain, */*",
-      origin: "https://pluto.tv",
-      referer: "https://pluto.tv/",
-      "x-forwarded-for": "176.31.84.249",
     },
   });
 
   if (!res.ok) {
-    throw new Error(`Pluto boot HTTP ${res.status}`);
+    const details = await res.text().catch(() => "");
+    throw new Error(`Pluto boot HTTP ${res.status}: ${details.slice(0, 140)}`);
   }
 
   const json = await res.json();
