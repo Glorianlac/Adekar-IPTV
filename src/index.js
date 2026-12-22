@@ -11,6 +11,8 @@ const DEFAULT_ALLOWED_HOSTS = [
   "boot.pluto.tv",
   "siloh.pluto.tv",
   "service-stitcher.clusters.pluto.tv",
+  "pluto.tv",
+  "*.pluto.tv",
   "stream4free.tv",
   "data-stream.top",
   "ftven.fr",
@@ -18,6 +20,8 @@ const DEFAULT_ALLOWED_HOSTS = [
   "doubo.tv",
   "akamaihd.net",
   "akamaized.net",
+  "cloudfront.net",
+  "llnwd.net",
   "jmp2.uk",
 ];
 
@@ -45,8 +49,22 @@ function corsHeaders(extra = {}) {
     "access-control-allow-origin": "*",
     "access-control-allow-methods": "GET, HEAD, OPTIONS",
     "access-control-allow-headers": "*",
+    "access-control-expose-headers": "*",
     ...extra,
   };
+}
+
+function toProxiedUrl(rawUri, baseUrl, workerOrigin, proxyPath) {
+  if (!rawUri) return rawUri;
+  const trimmed = rawUri.trim();
+  if (trimmed.startsWith(`${workerOrigin}${proxyPath}`)) return trimmed;
+
+  try {
+    const abs = new URL(trimmed, baseUrl).toString();
+    return `${workerOrigin}${proxyPath}?url=${encodeURIComponent(abs)}`;
+  } catch {
+    return rawUri;
+  }
 }
 
 function rewriteM3u8(manifestText, baseUrl, workerOrigin, proxyPath = "/proxy") {
@@ -57,22 +75,13 @@ function rewriteM3u8(manifestText, baseUrl, workerOrigin, proxyPath = "/proxy") 
       if (!trimmed) return line;
 
       if (trimmed.startsWith("#")) {
-        return line.replace(/URI="([^"]+)"/g, (_, uri) => {
-          try {
-            const abs = new URL(uri, baseUrl).toString();
-            return `URI="${workerOrigin}${proxyPath}?url=${encodeURIComponent(abs)}"`;
-          } catch {
-            return `URI="${uri}"`;
-          }
+        return line.replace(/URI=(["'])([^"']+)\1/g, (_, quote, uri) => {
+          const proxied = toProxiedUrl(uri, baseUrl, workerOrigin, proxyPath);
+          return `URI=${quote}${proxied}${quote}`;
         });
       }
 
-      try {
-        const abs = new URL(trimmed, baseUrl).toString();
-        return `${workerOrigin}${proxyPath}?url=${encodeURIComponent(abs)}`;
-      } catch {
-        return line;
-      }
+      return toProxiedUrl(trimmed, baseUrl, workerOrigin, proxyPath);
     })
     .join("\n");
 }
@@ -99,6 +108,7 @@ async function getPlutoSession(env, forceRefresh = false) {
     `&sid=${encodeURIComponent(sid)}&serverSideAds=false`;
 
   const res = await fetch(bootUrl, {
+    redirect: "follow",
     headers: {
       "user-agent":
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
@@ -140,11 +150,29 @@ async function handlePluto(request, env, channelId) {
     referer: "https://pluto.tv/",
   };
 
-  let upstream = await fetch(buildUrl(session), { headers: reqHeaders });
+  const masterUrl = buildUrl(session);
+  let upstream = await fetch(masterUrl, { redirect: "follow", headers: reqHeaders });
 
   if (upstream.status === 401 || upstream.status === 403) {
     session = await getPlutoSession(env, true);
-    upstream = await fetch(buildUrl(session), { headers: reqHeaders });
+    const refreshedUrl = buildUrl(session);
+    upstream = await fetch(refreshedUrl, { redirect: "follow", headers: reqHeaders });
+    if (!upstream.ok) {
+      const body = await upstream.text().catch(() => "");
+      return new Response(`Pluto upstream ${upstream.status}: ${body.slice(0, 200)}`, {
+        status: upstream.status,
+        headers: corsHeaders({ "content-type": "text/plain; charset=utf-8" }),
+      });
+    }
+    const manifest = await upstream.text();
+    const rewritten = rewriteM3u8(manifest, upstream.url || refreshedUrl, url.origin, "/proxy");
+    return new Response(rewritten, {
+      status: 200,
+      headers: corsHeaders({
+        "content-type": "application/vnd.apple.mpegurl; charset=utf-8",
+        "cache-control": "no-store",
+      }),
+    });
   }
 
   if (!upstream.ok) {
@@ -156,7 +184,7 @@ async function handlePluto(request, env, channelId) {
   }
 
   const manifest = await upstream.text();
-  const rewritten = rewriteM3u8(manifest, buildUrl(session), url.origin, "/proxy");
+  const rewritten = rewriteM3u8(manifest, upstream.url || masterUrl, url.origin, "/proxy");
 
   return new Response(rewritten, {
     status: 200,
@@ -233,6 +261,7 @@ async function handleSamsung(request, env, channelKey) {
   }
 
   const upstream = await fetch(targetUrl, {
+    redirect: "follow",
     headers: {
       "user-agent": request.headers.get("user-agent") || "Mozilla/5.0",
       accept: "*/*",
@@ -247,9 +276,10 @@ async function handleSamsung(request, env, channelKey) {
   }
 
   const ct = upstream.headers.get("content-type") || "";
-  if (targetUrl.includes(".m3u8") || ct.includes("mpegurl")) {
+  const finalUrl = upstream.url || targetUrl;
+  if (finalUrl.includes(".m3u8") || ct.toLowerCase().includes("mpegurl")) {
     const manifest = await upstream.text();
-    const rewritten = rewriteM3u8(manifest, targetUrl, url.origin, "/proxy");
+    const rewritten = rewriteM3u8(manifest, finalUrl, url.origin, "/proxy");
     return new Response(rewritten, {
       status: 200,
       headers: corsHeaders({
@@ -259,7 +289,7 @@ async function handleSamsung(request, env, channelKey) {
     });
   }
 
-  return new Response(upstream.body, {
+  return new Response(request.method === "HEAD" ? null : upstream.body, {
     status: 200,
     headers: corsHeaders({
       "content-type": ct || "application/octet-stream",
@@ -290,17 +320,28 @@ async function handleProxy(request, env, proxyPath = "/proxy") {
     });
   }
 
+  const forwardHeaders = {
+    "user-agent": request.headers.get("user-agent") || "Mozilla/5.0",
+    accept: "*/*",
+  };
+  const range = request.headers.get("range");
+  if (range) forwardHeaders.range = range;
+
   const upstream = await fetch(parsed.toString(), {
-    headers: {
-      "user-agent": request.headers.get("user-agent") || "Mozilla/5.0",
-      accept: "*/*",
-    },
+    method: request.method === "HEAD" ? "HEAD" : "GET",
+    redirect: "follow",
+    headers: forwardHeaders,
   });
 
   const ct = upstream.headers.get("content-type") || "";
-  if (upstream.ok && (parsed.pathname.endsWith(".m3u8") || ct.includes("mpegurl"))) {
+  const finalUrl = upstream.url || parsed.toString();
+  const isPlaylist =
+    new URL(finalUrl).pathname.toLowerCase().endsWith(".m3u8") ||
+    ct.toLowerCase().includes("mpegurl");
+
+  if (upstream.ok && isPlaylist && request.method !== "HEAD") {
     const text = await upstream.text();
-    const rewritten = rewriteM3u8(text, parsed.toString(), url.origin, proxyPath);
+    const rewritten = rewriteM3u8(text, finalUrl, url.origin, proxyPath);
     return new Response(rewritten, {
       status: 200,
       headers: corsHeaders({
@@ -310,11 +351,17 @@ async function handleProxy(request, env, proxyPath = "/proxy") {
     });
   }
 
-  return new Response(upstream.body, {
+  const outHeaders = {
+    "content-type": ct || "application/octet-stream",
+  };
+  const acceptRanges = upstream.headers.get("accept-ranges");
+  const contentRange = upstream.headers.get("content-range");
+  if (acceptRanges) outHeaders["accept-ranges"] = acceptRanges;
+  if (contentRange) outHeaders["content-range"] = contentRange;
+
+  return new Response(request.method === "HEAD" ? null : upstream.body, {
     status: upstream.status,
-    headers: corsHeaders({
-      "content-type": ct || "application/octet-stream",
-    }),
+    headers: corsHeaders(outHeaders),
   });
 }
 
