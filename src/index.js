@@ -94,6 +94,7 @@ async function getPlutoSession(env, forceRefresh = false) {
   const bootUrl =
     `https://boot.pluto.tv/v4/start?appName=web&appVersion=9.20.0` +
     `&deviceVersion=122.0.0&deviceModel=web&deviceMake=chrome&deviceType=web` +
+    `&clientModelNumber=chrome` +
     `&clientID=${encodeURIComponent(deviceId)}&deviceId=${encodeURIComponent(deviceId)}` +
     `&sid=${encodeURIComponent(sid)}&serverSideAds=false`;
 
@@ -107,7 +108,7 @@ async function getPlutoSession(env, forceRefresh = false) {
 
   if (!res.ok) {
     const details = await res.text().catch(() => "");
-    throw new Error(`Pluto boot HTTP ${res.status}: ${details.slice(0, 140)}`);
+    throw new Error(`Pluto boot HTTP ${res.status}: ${details.slice(0, 200)}`);
   }
 
   const json = await res.json();
