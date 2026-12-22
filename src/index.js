@@ -320,10 +320,17 @@ async function handleProxy(request, env, proxyPath = "/proxy") {
     });
   }
 
+  const isPlutoHost =
+    parsed.hostname === "pluto.tv" || parsed.hostname.endsWith(".pluto.tv");
+
   const forwardHeaders = {
     "user-agent": request.headers.get("user-agent") || "Mozilla/5.0",
     accept: "*/*",
+    ...(isPlutoHost
+      ? { origin: "https://pluto.tv", referer: "https://pluto.tv/" }
+      : {}),
   };
+
   const range = request.headers.get("range");
   if (range) forwardHeaders.range = range;
 
