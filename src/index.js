@@ -326,7 +326,7 @@ export default {
 
     try {
       const url = new URL(request.url);
-      const path = url.pathname;
+      const path = url.pathname.replace(/\/+$/, "") || "/";
       const allowedHosts = getAllowedHosts(env);
 
       if (path === "/" || path === "/health") {
@@ -362,12 +362,12 @@ export default {
         return await handleProxy(request, env, path);
       }
 
-      const plutoMatch = path.match(/^\/stream\/pluto-([a-zA-Z0-9_-]+)\.m3u8$/);
+      const plutoMatch = path.match(/^\/stream\/pluto-([a-zA-Z0-9_-]+)\.m3u8$/i);
       if (plutoMatch) {
         return await handlePluto(request, env, plutoMatch[1]);
       }
 
-      const samsungMatch = path.match(/^\/stream\/samsung-([a-zA-Z0-9_-]+)\.m3u8$/);
+      const samsungMatch = path.match(/^\/stream\/samsung-([a-zA-Z0-9_-]+)\.m3u8$/i);
       if (samsungMatch) {
         return await handleSamsung(request, env, samsungMatch[1]);
       }
