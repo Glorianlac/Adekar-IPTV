@@ -326,7 +326,8 @@ export default {
 
     try {
       const url = new URL(request.url);
-      const path = url.pathname.replace(/\/+$/, "") || "/";
+      const rawPath = decodeURIComponent(url.pathname || "/");
+      const path = rawPath.replace(/\/+$/, "") || "/";
       const allowedHosts = getAllowedHosts(env);
 
       if (path === "/" || path === "/health") {
@@ -362,20 +363,23 @@ export default {
         return await handleProxy(request, env, path);
       }
 
-      const plutoMatch = path.match(/^\/stream\/pluto-([a-zA-Z0-9_-]+)\.m3u8$/i);
+      const plutoMatch = path.match(/\/stream\/pluto-([a-zA-Z0-9_-]+)\.m3u8$/i);
       if (plutoMatch) {
         return await handlePluto(request, env, plutoMatch[1]);
       }
 
-      const samsungMatch = path.match(/^\/stream\/samsung-([a-zA-Z0-9_-]+)\.m3u8$/i);
+      const samsungMatch = path.match(/\/stream\/samsung-([a-zA-Z0-9_-]+)\.m3u8$/i);
       if (samsungMatch) {
         return await handleSamsung(request, env, samsungMatch[1]);
       }
 
-      return new Response(`Not found: ${path}`, {
-        status: 404,
-        headers: corsHeaders({ "content-type": "text/plain; charset=utf-8" }),
-      });
+      return new Response(
+        `Not found: raw=${url.pathname} normalized=${path}`,
+        {
+          status: 404,
+          headers: corsHeaders({ "content-type": "text/plain; charset=utf-8" }),
+        }
+      );
     } catch (err) {
       return new Response(`Worker error: ${err?.message || String(err)}`, {
         status: 500,
