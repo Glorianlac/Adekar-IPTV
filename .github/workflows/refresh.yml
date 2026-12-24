@@ -1,0 +1,32 @@
+name: Refresh IPTV Sources
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run sync_sources.py
+        run: python scripts/sync_sources.py
+
+      - name: Commit sources_map.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add sources_map.json
+          git diff --cached --quiet || git commit -m "chore: update sources_map.json"
+          git push
