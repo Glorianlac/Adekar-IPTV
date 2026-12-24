@@ -1,10 +1,16 @@
 #EXTM3U url-tvg="https://github.com/matthuisman/i.mjh.nz/raw/master/SamsungTVPlus/fr.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_FR1.xml.gz,https://epg.pw/xmltv/epg_FR.xml.gz,https://epg.pw/xmltv/epg_AR.xml.gz"
 #######################################################################################Docs & Replay#######################################################################################################
+#EXTINF:-1 tvg-id="PlanetePlus.fr@SD" group-title="Docs & Replay",Planete+ (1080p)
+http://edge02.cdn.omxx.net/live/fr/fr/unit/planete/index.m3u8
+#EXTINF:-1 tvg-id="PlanetePlusAventure.fr@SD" group-title="Docs & Replay",Planete+ Aventure (1080p)
+http://edge02.cdn.omxx.net/live/fr/fr/unit/planete_a_e_hd/index.m3u8
+#EXTINF:-1 tvg-id="PlanetePlusCrime.fr@SD" group-title="Docs & Replay",Planete+ Crime (1080p)
+http://edge02.cdn.omxx.net/live/fr/fr/unit/plan_te_crime/index.m3u8
+
 #EXTINF:-1 tvg-id="FR2400001TP" tvg-name="BBC Top Gear France" tvg-language="fr" tvg-country="FR" tvg-logo="https://logos-world.net/wp-content/uploads/2023/04/Top-Gear-Logo-2002.png" group-title="Docs & Replay",BBC Top Gear France (1080p)
 https://amg00793-amg00793c45-rakuten-fr-5539.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR3900002FW_20260310T031715SQUARE.png" tvg-country="France" group-title="Docs & Replay",Au coeur du danger
 https://d2n1sxwoprdpda.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-mu1qde0x8hs1m/AuCoeurDuDanger_FR.m3u8
-
 #EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/f/f4/National_Geographic_Logo_2016.png" tvg-id="" group-title="Docs & Replay",NATIONAL GEOGRAPHIC
 #EXTVLCOPT:http-referrer=https://www.stream4free.tv/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
@@ -150,17 +156,6 @@ https://jmp2.uk/plu-66f55cf2483d460008f68746.m3u8
 https://tvradiozap.eu/tools/m3u-m3u8.php/para/arte.m3u8
 #EXTINF:-1 tvg-logo="https://fr.webedia-group.com/wp-content/uploads/sites/6/2022/04/5396-epicurieux-orig-5.png" tvg-country="France" group-title="Docs & Replay",Epicurieux
 https://d1dzvywp5tcxbn.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-ryq1as86j3gxc/epic.m3u8
-
-#EXTINF:-1 tvg-id="PlanetePlus.fr@SD" group-title="Docs & Replay",Planete+ (1080p)
-http://edge02.cdn.omxx.net/live/fr/fr/unit/planete/index.m3u8
-
-#EXTINF:-1 tvg-id="PlanetePlusAventure.fr@SD" group-title="Docs & Replay",Planete+ Aventure (1080p)
-http://edge02.cdn.omxx.net/live/fr/fr/unit/planete_a_e_hd/index.m3u8
-
-#EXTINF:-1 tvg-id="PlanetePlusCrime.fr@SD" group-title="Docs & Replay",Planete+ Crime (1080p)
-http://edge02.cdn.omxx.net/live/fr/fr/unit/plan_te_crime/index.m3u8
-
-
 ###################################################################################CINEMA ET PLUS##################################################################
 #EXTINF:-1 tvg-id="TF1.fr@SD" group-title="Cinéma & +" tvg-logo="https://i.postimg.cc/MHGPwB8v/4deb2a7c-f6c9-41e8-8508-4a832ac41a0a.png",TF1
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/tf1/live.livx/playlist.m3u8
@@ -175,6 +170,9 @@ https://r.eu.cdn-redge.media/livehls/oeu/mt/live/m6_fr/live.livx/playlist.m3u8
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/cstar/live.livx/playlist.m3u8
 #EXTINF:-1 tvg-id="W9.fr@SD" group-title="Cinéma & +" tvg-logo="https://i.postimg.cc/MHGPwB8v/4deb2a7c-f6c9-41e8-8508-4a832ac41a0a.png",W9 (1080p)
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/w9_fr/live.livx/playlist.m3u8
+#EXTINF:-1 tvg-id="M6.fr@HD" group-title="Cinéma & +",M6 (1080p)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.3
+http://99.27.51.147:8080/M6/index.m3u8
 #EXTINF:-1 tvg-id="Teva.fr@SD" group-title="Cinéma & +" tvg-logo="https://i.postimg.cc/MHGPwB8v/4deb2a7c-f6c9-41e8-8508-4a832ac41a0a.png",Teva (720p)
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/teva/live.livx/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Logo_de_la_chaine_T18.svg/500px-Logo_de_la_chaine_T18.svg.png" tvg-id="T18.fr@HD" group-title="Cinéma & +",T18 (1080p)
@@ -200,6 +198,9 @@ https://r.eu.cdn-redge.media/livehls/oeu/mt/live/novo_19/live.livx/playlist.m3u8
 https://live-cdn-brut-lg-fr-euw1.cmamedia.bct.nextradiotv.com/master.m3u8
 #EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Logo_6ter_2016.svg/330px-Logo_6ter_2016.svg.png" tvg-id="6ter.fr@SD" group-title="Cinéma & +",6ter (720p)
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/6ter_fr/live.livx/playlist.m3u8
+#EXTINF:-1 tvg-id="SerieClub.fr@SD" group-title="Cinéma & +",Serie Club (720p)
+https://r.eu.cdn-redge.media/livehls/oeu/mt/live/serie_club/live.livx/playlist.m3u8
+
 #EXTINF:-1 tvg-logo="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Logo_of_13e_Rue.png/960px-Logo_of_13e_Rue.png" tvg-id="13emeRue.fr@SD" group-title="Cinéma & +",13eme Rue (1080p)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36
 http://92.5.166.217:3000/direct/1295685361
@@ -222,9 +223,8 @@ http://192.99.186.30/stream/250/index.m3u8
 https://dragon-tv-fr.fast.rakuten.tv/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-hls-aes128-ace-2-playout/master.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/nz0nhLXt/Gemini-Generated-Image-lhrveclhrveclhrv.jpg" tvg-id="ComedyCentral.fr@SD" group-title="Cinéma & +",Comedy Central (720p)
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/comedy_central/live.livx/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Le_Figaro_TV_IDF_%282023%29.png/330px-Le_Figaro_TV_IDF_%282023%29.png" tvg-country="France" group-title="Cinéma & +",Le Figaro 
-TV
-https://tvradiozap.eu/tools/m3u-m3u8.php/para/lefigarotv.m3u8
+#EXTINF:-1 tvg-id="TCMCinema.fr@SD" group-title="Cinéma & +",TCM Cinema (1080p)
+http://edge02.cdn.omxx.net/live/fr/fr/unit/tcm_cinema/index.m3u8
 #EXTINF:-1 tvg-logo="https://images.samsung.com/is/image/samsung/assets/fr/smart-tv/samsung-tv-plus/all-channels/Brefcinema.png?$330_186_PNG$" tvg-country="France" group-title="Cinéma & +",BrefCinéma
 https://c3776ebb1c7742cb9c0191b41b8b2432.mediatailor.us-east-1.amazonaws.com/v1/master/04fd913bb278d8775298c26fdca9d9841f37601f/Samsung-fr_Brefcinema/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/TV_Monaco_logo.png/960px-TV_Monaco_logo.png" tvg-country="Monaco" group-title="Cinéma & +",TV Monaco (MC)
@@ -239,8 +239,6 @@ https://lfmmd.vedge.infomaniak.com/livecast/lfmmd/manifest.m3u8
 https://carac5.vedge.infomaniak.com/livecast/ik:carac5/manifest.m3u8
 #EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/5/52/Noovo_logo.png" tvg-country="Canada" group-title="Cinéma & +",Noovo Cinéma  (CA)
 https://dk4ogs46bjxcw.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-xr1ct045l70mz/Noovo_Cinema.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/750g_logo.png/330px-750g_logo.png" tvg-country="France" group-title="Cinéma & +",750G
-https://stream.ads.ottera.tv/playlist.m3u8?network_id=10839
 #EXTINF:-1 tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR13000020W_20250819T032458SQUARE.png" tvg-country="France" group-title="Cinéma & +",100% Cinéma
 https://doubo-proxy.noshotbin.workers.dev/?url=https%3A%2F%2Famg02162-amg02162c3-samsung-fr-8106.playouts.now.amagi.tv%2Fts-eu-w1-n2%2Fplaylist%2Famg02162-newenconnect-cinemachannel-samsungfr%2Fcb493e4f7b746f8792993f6cd3f740a0d10c63815412650412f51ece299d4e4680a2f1d3f52cb63608c0589d717409415b79c812ce1b5899d87ea3417c7a136d8ae9f23b85cc755ce0a3566e35b679194ffd0805c85e2b46f4c556488934be7c4534ed0a65597bcd9e01ef290f909f0b8b76378bb3dd7f396d390ec90c1fbcbf5ba0f8ff5e43c819f5e6034995265be79c43ccd514a581d05b8c578371a541c990f588ce45d381917ea856e46544007628cacd28c5cd08b5d8cb6d3fc8732d1c623f8aa297ed003d96577c52f9f2cecd099579d5a815b15f199a2dbd52de4ee006ab0db4af5aa392a8cb504837a3b6360b4cbbd183b5c801019448dcbfb3ad191598f2073644c67dc823595bfa9c9b4ef7a97297b230cbb060194aa8fb2380ad81aacbadd732f642cbc3e7d6394c5a116968ed4696bb5ffc0ce95798fa0e7b1c272aac9e468a87c94e0f66408b8157da6175d3b790a2ef3e04ee4f367bc14ec4693a06b45cedd7784f83f8095fcb4b3f8b3c29fe5c75b356fdac29e6d5a38f641594ae0ac6620d95d824dde416a12d1d5407a1fb2f5e3f2c37b0bc2365340840801f778a6155297974c44e3b3b4700a7737873018ef0ee739ac1e3211415c054295ad8717d7765fb66c509450c2f864b9dfc493cb20f2f29e9b02c1d7458d69effd2dc96fd4dbb298794bd21796f10239c23152a6be4b38f72f42c042b290ace5c3203f52c7276c7b985a5958965cbdc43af3b691b2a85d31f53065f762c5bcbc9268710b2dd4df9a8cb5acdfd845d10d66bed5246def5d86bb7bcd19e015fdefb02483fd98273950158ad7ce32286d67fcfa3155e526d322eecba14a911eaa5d5ad42b725ae5d0c6de57eafee8a9edf6544e882453527733b327b55736c41f8eddc6a0474fbaf658179e3f85ebd4d44395d12886261a34a2ecf7aeb401033ef52327678b44e8f06ff2c8f%2F56%2F854x480_1478083%2Findex.m3u8
 #EXTINF:-1 tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR220000105_20250617T031603SQUARE.png" tvg-country="France" group-title="Cinéma & +",Action Totale
@@ -291,26 +289,6 @@ http://41.205.93.154/LA-UNE/index.m3u8
 https://amg00627-amg00627c40-rakuten-uk-5725.playouts.now.amagi.tv/ts-eu-w1-n2/playlist/amg00627-banijayfast-mrbeanpopupcc-rakutenuk/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Just_For_Laughs_Gags.png/330px-Just_For_Laughs_Gags.png" group-title="Cinéma & +",Juste pour Rire GAGS (720p)
 https://jmp2.uk/plu-60afa1508284e60007163c08.m3u8
-
-#EXTINF:-1 tvg-id="M6.fr@HD",M6 (1080p)
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.3
-http://99.27.51.147:8080/M6/index.m3u8
-
-#EXTINF:-1 tvg-id="M6.fr@SD",M6 SD (1080p)
-https://n-5-2.eu.cdn-redge.media/livehls/oeu/mt/live/m6_fr/live.livx/playlist.m3u8
-
-#EXTINF:-1 tvg-id="M6.fr@SD" group-title="Cinéma & +",M6 SD (1080p)
-http://edge02.cdn.omxx.net/live/fr/fr/unit/m6_international/index.m3u8
-
-#EXTINF:-1 tvg-id="M6International.fr@SD" group-title="Cinéma & +",M6 International
-https://ranapkz.site/RANAPKX73/MAXCDN9/play.php?id=936778
-
-#EXTINF:-1 tvg-id="SerieClub.fr@SD" group-title="Cinéma & +",Serie Club (720p)
-https://r.eu.cdn-redge.media/livehls/oeu/mt/live/serie_club/live.livx/playlist.m3u8
-
-#EXTINF:-1 tvg-id="TCMCinema.fr@SD" group-title="Cinéma & +",TCM Cinema (1080p)
-http://edge02.cdn.omxx.net/live/fr/fr/unit/tcm_cinema/index.m3u8
-
 ###################################################################################PLUTO TV#############################################################################################
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/GhwyNSZX/PLUTO-TV.jpg" id="Cine666byPlutoTV.de@FR" group-title="Pluto TV",Ciné 666 by Pluto TV
 https://jmp2.uk/plu-6823648580b2665220d9e69a.m3u8
