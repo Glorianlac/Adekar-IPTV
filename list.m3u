@@ -90,8 +90,7 @@ https://amg01821-lovetvchannels-lovetheplanetfrsamsung-samsungfr-hfam1.amagi.tv/
 https://d2cl8wi5f8zf1j.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-0ay35jkybhd8m/DestinationNature_FR.m3u8
 #EXTINF:-1 tvg-logo="https://images.samsung.com/is/image/samsung/assets/be_fr/smart-tv/samsung-tv-plus/all-channels/NatureTime_circle_1000x1000.png?$330_186_PNG$" tvg-country="France" group-title="Docs & Replay",Nature time
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00090-blueantmedia-naturetime-samsungfr/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR3200001NQ_20241015T040214SQUARE.png" tvg-country="Royaume-Uni" group-title="Docs & Replay",BBC Earth (GB)
-https://doubo-proxy.noshotbin.workers.dev/?url=https%3A%2F%2Famg00793-amg00793c22-samsung-fr-4776.playouts.now.amagi.tv%2Fts-eu-w1-n2%2Fplaylist%2Famg00793-bbcstudios-bbcearthfrance-samsungfr%2Fcb493e4f7b746f8792993f6cd3f740a0d10c63815412994830e00dcb2990005c9bbce1db8a12b13c03d85cce1f6e7d505d79cb12ce1b5899d87ea3417c7a136d8ae9f23b85cc755ce0a3566e35b679194ffd0805c85e2b46f4c556488934be7c4534ed0a65597bcd9e01ef290f909f0b8e7d378bb3dd7f396d390ec90c1fbcbf5ba0f8ff5e43c819f5e60349902d5be79c42d7d40eaf83dd0acb128574a709c897a2dace1183d0907ef85fb365445c272bc9d12e959008e78ecf334af61629420d1be2aa978c2656e05c736fd1dbd6e51d9574cf8d36cf6439af72f525ef2bbe4a982e82d5619099a685022b57a5c0482f26b0f59f8ef43832b46889cc83b1685da9c62b5c68e44cf10c3662ec97a71580d05b97a633baba68103db2fd2ff18693b3df8fa36bb100d79d8af250434a704a168562b18e7fd227da0ac5a4783a686e7b9eae67eda8fe436a1225ef815ac75d18b6cb9b82ad6d51ab3029658218b1daaef1ae4e0e49d66f94af32659d230ec50629fa4c30933084d24edb86ab2882a6d7a4aa6cf07dfbbd4af3fb07bb643f5878d3b84c0d002479a16da3f694394367c4aa52d2f4ccfbf8cf6db4af7235022b1e510dc4c1ef79988fc72627b1a0393b4d7b0a1e9a08d7268a4e194066fe17dda8066396460f19a6f66f130a37d6ffb88fd1829104ad298786bd183f2b55668a36070d67c7f9d80aaa7618283a15ab27506e914b1a4ee39ecca5be856dc5932dea1b6a066cc8f558105c003d3344cbde38976de3951cab9285099fb8c34113c519a7065fcf858e22a8a3d1891f7de5c03d2e6e99d728d2606d9647a64ca6e63089e01b5666732a21ef8757ed50aad09cd359f301a44c1171f977bd8899ddf36251e2d1077304005b137045656e6b9cdfc66f1474fcb645b00f068aa014a4ec55564783cd4cc0dec8da7503aa81f0b48b%2F62%2F1920x1080_6046040%2Findex.m3u8
+
 #EXTINF:-1 tvg-logo="https://www.terramater.at/wp-content/uploads/2024/11/Terra-Mater-Wild.jpg" tvg-country="France" group-title="Docs & Replay",Terra Mater Wild
 https://44cd3c95.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWZyX1RlcnJhTWF0ZXJXSUxERlJfSExT/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://static.wikia.nocookie.net/logopedia/images/e/ea/Logo_the_explorer_bleu.svg/revision/latest" tvg-country="France" group-title="Docs & Replay",The Explorers
@@ -150,10 +149,7 @@ https://jmp2.uk/plu-66f55cf2483d460008f68746.m3u8
 https://tvradiozap.eu/tools/m3u-m3u8.php/para/arte.m3u8
 #EXTINF:-1 tvg-logo="https://fr.webedia-group.com/wp-content/uploads/sites/6/2022/04/5396-epicurieux-orig-5.png" tvg-country="France" group-title="Docs & Replay",Epicurieux
 https://d1dzvywp5tcxbn.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-ryq1as86j3gxc/epic.m3u8
-#EXTINF:-1 tvg-logo="https://images-0.rakuten.tv/storage/global-live-channel/translation/artwork/494bf8eb-ab6c-40ba-884a-3625c9181e1d-width200-quality90.jpeg" tvg-country="France" group-title="Docs & Replay",Mr. Bean
-https://amg00627-amg00627c40-rakuten-uk-5725.playouts.now.amagi.tv/ts-eu-w1-n2/playlist/amg00627-banijayfast-mrbeanpopupcc-rakutenuk/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Just_For_Laughs_Gags.png/330px-Just_For_Laughs_Gags.png" group-title="Docs & Replay",Juste pour Rire GAGS (720p)
-https://jmp2.uk/plu-60afa1508284e60007163c08.m3u8
+
 ###################################################################################CINEMA ET PLUS##################################################################
 #EXTINF:-1 tvg-id="TF1.fr@SD" group-title="Cinéma & +" tvg-logo="https://i.postimg.cc/MHGPwB8v/4deb2a7c-f6c9-41e8-8508-4a832ac41a0a.png",TF1
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/tf1/live.livx/playlist.m3u8
@@ -282,6 +278,10 @@ https://d2s8iafdyzconc.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68
 https://canalalphaju.vedge.infomaniak.com/livecast/ik:canalalphaju/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/43b6fdh5/LA-UNE.png" tvg-id="LaUne.be@SD" group-title="Cinéma & +",La Une (1080p)
 http://41.205.93.154/LA-UNE/index.m3u8
+#EXTINF:-1 tvg-logo="https://images-0.rakuten.tv/storage/global-live-channel/translation/artwork/494bf8eb-ab6c-40ba-884a-3625c9181e1d-width200-quality90.jpeg" tvg-country="France" group-title="Cinéma & +",Mr. Bean
+https://amg00627-amg00627c40-rakuten-uk-5725.playouts.now.amagi.tv/ts-eu-w1-n2/playlist/amg00627-banijayfast-mrbeanpopupcc-rakutenuk/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Just_For_Laughs_Gags.png/330px-Just_For_Laughs_Gags.png" group-title="Cinéma & +",Juste pour Rire GAGS (720p)
+https://jmp2.uk/plu-60afa1508284e60007163c08.m3u8
 
 ###################################################################################PLUTO TV#############################################################################################
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/GhwyNSZX/PLUTO-TV.jpg" id="Cine666byPlutoTV.de@FR" group-title="Pluto TV",Ciné 666 by Pluto TV
