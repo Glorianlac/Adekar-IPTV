@@ -48,6 +48,7 @@ https://r.eu.cdn-redge.media/livehls/oeu/mt/live/chasse_et_peche/live.livx/playl
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/ushuaia/live.livx/playlist.m3u8
 #EXTINF:-1 tvg-id="CrimeDistrict.fr@SD" group-title="Docs & Replay" tvg-logo="https://i.postimg.cc/MHGPwB8v/4deb2a7c-f6c9-41e8-8508-4a832ac41a0a.png",Crime District (540p)
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/crime_district/live.livx/playlist.m3u8
+
 #EXTINF:-1 tvg-id="ScienceVieTV.fr@SD" group-title="Docs & Replay" tvg-logo="https://i.postimg.cc/MHGPwB8v/4deb2a7c-f6c9-41e8-8508-4a832ac41a0a.png",Science & Vie TV (720p)
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/science_et_vie/live.livx/playlist.m3u8
 #EXTINF:-1 tvg-id="HistoireTV.fr@SD" group-title="Docs & Replay" tvg-logo="https://i.postimg.cc/MHGPwB8v/4deb2a7c-f6c9-41e8-8508-4a832ac41a0a.png",Histoire TV (720p)
@@ -149,6 +150,16 @@ https://jmp2.uk/plu-66f55cf2483d460008f68746.m3u8
 https://tvradiozap.eu/tools/m3u-m3u8.php/para/arte.m3u8
 #EXTINF:-1 tvg-logo="https://fr.webedia-group.com/wp-content/uploads/sites/6/2022/04/5396-epicurieux-orig-5.png" tvg-country="France" group-title="Docs & Replay",Epicurieux
 https://d1dzvywp5tcxbn.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-ryq1as86j3gxc/epic.m3u8
+
+#EXTINF:-1 tvg-id="PlanetePlus.fr@SD" group-title="Docs & Replay",Planete+ (1080p)
+http://edge02.cdn.omxx.net/live/fr/fr/unit/planete/index.m3u8
+
+#EXTINF:-1 tvg-id="PlanetePlusAventure.fr@SD" group-title="Docs & Replay",Planete+ Aventure (1080p)
+http://edge02.cdn.omxx.net/live/fr/fr/unit/planete_a_e_hd/index.m3u8
+
+#EXTINF:-1 tvg-id="PlanetePlusCrime.fr@SD" group-title="Docs & Replay",Planete+ Crime (1080p)
+http://edge02.cdn.omxx.net/live/fr/fr/unit/plan_te_crime/index.m3u8
+
 
 ###################################################################################CINEMA ET PLUS##################################################################
 #EXTINF:-1 tvg-id="TF1.fr@SD" group-title="Cinéma & +" tvg-logo="https://i.postimg.cc/MHGPwB8v/4deb2a7c-f6c9-41e8-8508-4a832ac41a0a.png",TF1
@@ -280,6 +291,25 @@ http://41.205.93.154/LA-UNE/index.m3u8
 https://amg00627-amg00627c40-rakuten-uk-5725.playouts.now.amagi.tv/ts-eu-w1-n2/playlist/amg00627-banijayfast-mrbeanpopupcc-rakutenuk/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Just_For_Laughs_Gags.png/330px-Just_For_Laughs_Gags.png" group-title="Cinéma & +",Juste pour Rire GAGS (720p)
 https://jmp2.uk/plu-60afa1508284e60007163c08.m3u8
+
+#EXTINF:-1 tvg-id="M6.fr@HD",M6 (1080p)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.3
+http://99.27.51.147:8080/M6/index.m3u8
+
+#EXTINF:-1 tvg-id="M6.fr@SD",M6 SD (1080p)
+https://n-5-2.eu.cdn-redge.media/livehls/oeu/mt/live/m6_fr/live.livx/playlist.m3u8
+
+#EXTINF:-1 tvg-id="M6.fr@SD" group-title="Cinéma & +",M6 SD (1080p)
+http://edge02.cdn.omxx.net/live/fr/fr/unit/m6_international/index.m3u8
+
+#EXTINF:-1 tvg-id="M6International.fr@SD" group-title="Cinéma & +",M6 International
+https://ranapkz.site/RANAPKX73/MAXCDN9/play.php?id=936778
+
+#EXTINF:-1 tvg-id="SerieClub.fr@SD" group-title="Cinéma & +",Serie Club (720p)
+https://r.eu.cdn-redge.media/livehls/oeu/mt/live/serie_club/live.livx/playlist.m3u8
+
+#EXTINF:-1 tvg-id="TCMCinema.fr@SD" group-title="Cinéma & +",TCM Cinema (1080p)
+http://edge02.cdn.omxx.net/live/fr/fr/unit/tcm_cinema/index.m3u8
 
 ###################################################################################PLUTO TV#############################################################################################
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/GhwyNSZX/PLUTO-TV.jpg" id="Cine666byPlutoTV.de@FR" group-title="Pluto TV",Ciné 666 by Pluto TV
@@ -425,6 +455,13 @@ https://d3nvxupr08boay.cloudfront.net/playlist.m3u8
 ###########################################################JEUNESSE###########################################################
 #EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/e/e3/2024_Disney_Jr._Logo.svg" group-title="Jeunesse",Disney Jr. (1080p)
 http://151.80.18.177:86/Disney_Junior_HD/index.m3u8
+#EXTINF:-1 tvg-id="TeletoonPlus.fr@SD" group-title="Jeunesse",Teletoon+ (1080p)
+http://edge02.cdn.omxx.net/live/fr/fr/unit/teletoon/index.m3u8
+#EXTINF:-1 tvg-id="TiJi.fr@SD" group-title="Jeunesse",TiJi (1080p)
+http://edge02.cdn.omxx.net/live/fr/fr/unit/tiji/index.m3u8
+#EXTINF:-1 tvg-id="PiwiPlus.fr@SD" group-title="Jeunesse",Piwi+ (1080p)
+http://edge02.cdn.omxx.net/live/fr/fr/unit/piwi_hd/index.m3u8
+
 #EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Gulli_logo_2023.png/330px-Gulli_logo_2023.png" tvg-country="France" group-title="Jeunesse",Gulli
 https://sr-m6web.live.6cloud.fr/out/v1/6play/6play-gulli/cmaf_q2hyb21h/hls-short-sd.m3u8
 #EXTINF:-1 tvg-id="Boomerang.fr@HD" group-title="Jeunesse",Boomerang HD (720p)
