@@ -287,3 +287,281 @@ https://d2s8iafdyzconc.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68
 https://canalalphaju.vedge.infomaniak.com/livecast/ik:canalalphaju/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/43b6fdh5/LA-UNE.png" tvg-id="LaUne.be@SD" group-title="Cinéma & +",La Une (1080p)
 http://41.205.93.154/LA-UNE/index.m3u8
+
+###################################################################################PLUTO TV#############################################################################################
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/GhwyNSZX/PLUTO-TV.jpg" id="Cine666byPlutoTV.de@FR" group-title="Pluto TV",Ciné 666 by Pluto TV
+https://jmp2.uk/plu-6823648580b2665220d9e69a.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/GhwyNSZX/PLUTO-TV.jpg" id="CineActionbyPlutoTV.de@FR" group-title="Pluto TV",Ciné Action by Pluto TV
+https://jmp2.uk/plu-5f8ed1ff5c39700007e2204a.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/GhwyNSZX/PLUTO-TV.jpg" id="CinebyPlutoTV.de@FR" group-title="Pluto TV",Ciné by Pluto TV
+https://jmp2.uk/plu-5f8ed0f17564a300082b676a.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/GhwyNSZX/PLUTO-TV.jpg" id="CineCatastrophebyPlutoTV.de@FR" group-title="Pluto TV",Ciné Catastrophe by Pluto TV
+https://jmp2.uk/plu-65a69ef53af63d000825e0ee.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/GhwyNSZX/PLUTO-TV.jpg" id="CinedAsiebyPlutoTV.de@FR" group-title="Pluto TV",Ciné d'Asie by Pluto TV
+https://jmp2.uk/plu-62f3e2d000418d00070f7dbc.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/GhwyNSZX/PLUTO-TV.jpg" id="CineHorreurbyPlutoTV.de@FR" group-title="Pluto TV",Ciné Horreur by Pluto TV
+https://jmp2.uk/plu-66e1978babec540008ce41ac.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/GhwyNSZX/PLUTO-TV.jpg" id="CineRetrobyPlutoTV.de@FR" group-title="Pluto TV",Ciné Rétro by Pluto TV
+https://jmp2.uk/plu-5f8ed168f72fcd0007e56269.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/GhwyNSZX/PLUTO-TV.jpg" id="CineRomancebyPlutoTV.de@FR" group-title="Pluto TV",Ciné Romance by Pluto TV
+https://jmp2.uk/plu-60812fc8539963000707d1e1.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/GhwyNSZX/PLUTO-TV.jpg" id="CineSciFibyPlutoTV.de@FR" group-title="Pluto TV",Ciné Sci-Fi by Pluto TV
+https://jmp2.uk/plu-60c34592c911890007f29a73.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/GhwyNSZX/PLUTO-TV.jpg" id="CineThrillersbyPlutoTV.de@FR" group-title="Pluto TV",Ciné Thrillers by Pluto TV
+https://jmp2.uk/plu-60c3472a51a2050008dad272.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/GhwyNSZX/PLUTO-TV.jpg" id="CineWesternbyPlutoTV.de@FR" group-title="Pluto TV",Ciné Western by Pluto TV
+https://jmp2.uk/plu-65cca3e2ec452d0008af3a65.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/GhwyNSZX/PLUTO-TV.jpg" id="PlutoTV90sClassics.de@FR" group-title="Pluto TV",Pluto TV 90's Classics
+https://jmp2.uk/plu-66b4990746762a00084c2f78.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/GhwyNSZX/PLUTO-TV.jpg" id="PlutoTVAnimaux.de@FR" group-title="Pluto TV",Pluto TV Animaux
+https://jmp2.uk/plu-60925a44f0350600075a1fdc.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/GhwyNSZX/PLUTO-TV.jpg" id="PlutoTVANIMEGO.de@FR" group-title="Pluto TV",Pluto TV ANIME GO!
+https://jmp2.uk/plu-691b3669c48674840c3b832a.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/GhwyNSZX/PLUTO-TV.jpg" id="PlutoTVAventure.de@FR" group-title="Pluto TV",Pluto TV Aventure
+https://jmp2.uk/plu-611e7811eb9daf000764cbfd.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/GhwyNSZX/PLUTO-TV.jpg" id="PlutoTVBrigadeCriminelle.de@FR" group-title="Pluto TV",Pluto TV Brigade Criminelle
+https://jmp2.uk/plu-684bf01df7d8b74b625b7dd1.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/GhwyNSZX/PLUTO-TV.jpg" id="PlutoTVComedie.de@FR" group-title="Pluto TV",Pluto TV Comédie
+https://jmp2.uk/plu-5f8eb91bb9b9e7000817e67f.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/GhwyNSZX/PLUTO-TV.jpg" id="PlutoTVComediesCultes.de@FR" group-title="Pluto TV",Pluto TV Comédies Cultes
+https://jmp2.uk/plu-67b4b2d976a934282e92d71c.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/GhwyNSZX/PLUTO-TV.jpg" id="PlutoTVCuisine.de@FR" group-title="Pluto TV",Pluto TV Cuisine
+https://jmp2.uk/plu-5f8ed48146ba9e00078424b6.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/GhwyNSZX/PLUTO-TV.jpg" id="PlutoTVDating.de@FR" group-title="Pluto TV",Pluto TV Dating (720p)
+https://jmp2.uk/plu-682318568e6c0f2f6c6e0038.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/GhwyNSZX/PLUTO-TV.jpg" id="PlutoTVFrenchCollection.de@FR" group-title="Pluto TV",Pluto TV French Collection
+https://jmp2.uk/plu-62f3e0522443200008c567d7.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/GhwyNSZX/PLUTO-TV.jpg"id="PlutoTVHistoire.de@FR" group-title="Pluto TV",Pluto TV Histoire (720p)
+https://jmp2.uk/plu-611e771e2f5f180007002224.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/GhwyNSZX/PLUTO-TV.jpg" id="PlutoTVInside.de@FR" group-title="Pluto TV",Pluto TV Inside
+https://jmp2.uk/plu-5f8ed3892ed7bb000741a1d2.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/GhwyNSZX/PLUTO-TV.jpg" id="PlutoTVJunior.de@FR" group-title="Pluto TV",Pluto TV Junior (720p)
+https://jmp2.uk/plu-5f8ecb336537e8000764a17f.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/GhwyNSZX/PLUTO-TV.jpg" id="PlutoTVKidsClassics.de@FR" group-title="Pluto TV",Pluto TV Kids Classics (720p)
+https://jmp2.uk/plu-654a58dbf9cc82000868f0fb.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/GhwyNSZX/PLUTO-TV.jpg" id="PlutoTVKidsClub.de@FR" group-title="Pluto TV",Pluto TV Kids Club
+https://jmp2.uk/plu-611e6ddc7fcd580007d1eb5f.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/GhwyNSZX/PLUTO-TV.jpg" id="PlutoTVParanormal.de@FR" group-title="Pluto TV",Pluto TV Paranormal
+https://jmp2.uk/plu-5f8ed9461b35690007a0bc3a.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/GhwyNSZX/PLUTO-TV.jpg" id="PlutoTVPolar.de@FR" group-title="Pluto TV",Pluto TV Polar
+https://jmp2.uk/plu-5f8ed4dbf6bb0800071ffbcb.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/GhwyNSZX/PLUTO-TV.jpg" id="PlutoTVReality.de@FR" group-title="Pluto TV",Pluto TV Reality
+https://jmp2.uk/plu-6092544e7639460007d4835e.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/GhwyNSZX/PLUTO-TV.jpg" id="PlutoTVRetroToons.de@FR" group-title="Pluto TV",Pluto TV Retro Toons
+https://jmp2.uk/plu-611e6a9b4bb5790007a6f0f8.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/GhwyNSZX/PLUTO-TV.jpg" id="PlutoTVSeriesFantastiques.de@FR" group-title="Pluto TV",Pluto TV Séries Fantastiques
+https://jmp2.uk/plu-625ec7a1c853fd00073b38fd.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/GhwyNSZX/PLUTO-TV.jpg" id="PlutoTVSnooker900.de@FR" group-title="Pluto TV",Pluto TV Snooker 900 (720p)
+https://jmp2.uk/plu-66fd35e44ca31f0008060b77.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/GhwyNSZX/PLUTO-TV.jpg" id="PlutoTVSuperKids.de@FR" group-title="Pluto TV",Pluto TV Super Kids
+https://jmp2.uk/plu-652557d93fd33c000802f995.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/GhwyNSZX/PLUTO-TV.jpg" id="PlutoTVTeen.de@FR" group-title="Pluto TV",Pluto TV Teen (720p)
+https://jmp2.uk/plu-5f8eb99ff17815000784a3b0.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/GhwyNSZX/PLUTO-TV.jpg" id="PlutoTVTelerealiteFrance.de@FR" group-title="Pluto TV",Pluto TV Téléréalité France
+https://jmp2.uk/plu-699865ccac36b147e74619fe.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/GhwyNSZX/PLUTO-TV.jpg" id="PlutoTVToons.de@FR" group-title="Pluto TV",Pluto TV Toons (720p)
+https://jmp2.uk/plu-5f8eba14a4ffb8000764e950.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/GhwyNSZX/PLUTO-TV.jpg" id="SeriesbyPlutoTV.de@FR" group-title="Pluto TV",Series by Pluto TV
+https://jmp2.uk/plu-5f8ed2d1c34c2300073bf02c.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/GhwyNSZX/PLUTO-TV.jpg" id="TrueCrimebyPlutoTV.de@FR" group-title="Pluto TV",True Crime by Pluto TV
+https://jmp2.uk/plu-5f914f4b36d67d0007a91a04.m3u8
+#################################################################################RAKUTEN TV########################################################################################
+#EXTINF:-1 tvg-logo="https://cdn.aptoide.com/imgs/e/1/7/e178f644e62910139391db5c4f83877e_icon.png" id="" group-title="Rakuten TV",Rakuten TV Alerte Cobra (1080p)
+https://alarm-for-cobra-rakuten-tv-fr.fast.rakuten.tv/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-LiveChannel-6477/master.m3u8
+#EXTINF:-1 tvg-logo="https://cdn.aptoide.com/imgs/e/1/7/e178f644e62910139391db5c4f83877e_icon.png" id="" group-title="Rakuten TV",Rakuten TV Films Action (720p)
+https://01ac9352fbfa4204998783d41f9b1a2e.mediatailor.eu-west-1.amazonaws.com/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-LiveChannel-6068/master.m3u8
+#EXTINF:-1 tvg-logo="https://cdn.aptoide.com/imgs/e/1/7/e178f644e62910139391db5c4f83877e_icon.png" id="" group-title="Rakuten TV",Rakuten TV Films Comédie (720p)
+https://cc9f70371e7144e7acae4de8b5832d7a.mediatailor.eu-west-1.amazonaws.com/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-LiveChannel-6183/master.m3u8
+#EXTINF:-1 tvg-logo="https://cdn.aptoide.com/imgs/e/1/7/e178f644e62910139391db5c4f83877e_icon.png" id="" group-title="Rakuten TV",Rakuten TV Films Drames (720p)
+https://f396f4db84a54f7bb496b2541477b626.mediatailor.eu-west-1.amazonaws.com/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-LiveChannel-6095/master.m3u8
+#EXTINF:-1 tvg-logo="https://cdn.aptoide.com/imgs/e/1/7/e178f644e62910139391db5c4f83877e_icon.png" id="" group-title="Rakuten TV",Rakuten TV Films Famille (1080p)
+https://b3088e48baab418a9a95dc8110a1b736.mediatailor.eu-west-1.amazonaws.com/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-LiveChannel-6206/master.m3u8
+#EXTINF:-1 tvg-logo="https://cdn.aptoide.com/imgs/e/1/7/e178f644e62910139391db5c4f83877e_icon.png" id="" group-title="Rakuten TV",Rakuten TV Films Français (720p)
+https://499fde1f527c4ce9af8917b3ee7a217a.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/RakutenTV-fr_Local/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://cdn.aptoide.com/imgs/e/1/7/e178f644e62910139391db5c4f83877e_icon.png" id="" group-title="Rakuten TV",Rakuten TV Films Romance (720p)
+https://9affb6144c4c4cdca25d58908cb55a64.mediatailor.eu-west-1.amazonaws.com/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-LiveChannel-6195/master.m3u8
+#EXTINF:-1 tvg-logo="https://cdn.aptoide.com/imgs/e/1/7/e178f644e62910139391db5c4f83877e_icon.png" id="" group-title="Rakuten TV",Rakuten TV Films Thriller (720p)
+https://thriller-rakuten-tv-fr.fast.rakuten.tv/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-LiveChannel-6479/master.m3u8
+#EXTINF:-1 tvg-logo="https://cdn.aptoide.com/imgs/e/1/7/e178f644e62910139391db5c4f83877e_icon.png" id="" group-title="Rakuten TV",Rakuten TV Séries Crime (720p)
+https://1ffd245e4d30495e9b006502a155479e.mediatailor.eu-west-1.amazonaws.com/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-LiveChannel-6214/master.m3u8
+#EXTINF:-1 tvg-logo="https://cdn.aptoide.com/imgs/e/1/7/e178f644e62910139391db5c4f83877e_icon.png" id="" group-title="Rakuten TV",Rakuten TV Top Films France (720p)
+https://93ed06eba1ef4cf783b66dc6ea7c4f28.mediatailor.eu-west-1.amazonaws.com/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-LiveChannel-5986/master.m3u8
+#EXTINF:-1 tvg-logo="https://cdn.aptoide.com/imgs/e/1/7/e178f644e62910139391db5c4f83877e_icon.png" id="" group-title="Rakuten TV",Rakuten TV Viki Europe (720p)
+https://newidco-rakutenviki-2-eu.rakuten.wurl.tv/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://cdn.aptoide.com/imgs/e/1/7/e178f644e62910139391db5c4f83877e_icon.png" id="" group-title="Rakuten TV",FilmRise Binge Watch France (720p)
+https://d39g1vxj2ef6in.cloudfront.net/v1/master/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod-rakuten-stitched/master.m3u8?ads.xumo_channelId=88883021
+#EXTINF:-1 tvg-logo="https://cdn.aptoide.com/imgs/e/1/7/e178f644e62910139391db5c4f83877e_icon.png" id="" group-title="Rakuten TV",FilmRise DeGrassi la nouvelle génération
+https://d39g1vxj2ef6in.cloudfront.net/v1/master/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod-rakuten-stitched/master.m3u8?ads.xumo_channelId=88883113
+#EXTINF:-1 tvg-logo="https://cdn.aptoide.com/imgs/e/1/7/e178f644e62910139391db5c4f83877e_icon.png" id="" group-title="Rakuten TV",FilmRise Hot Ones (720p)
+https://d39g1vxj2ef6in.cloudfront.net/v1/master/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod-rakuten-stitched/master.m3u8?ads.xumo_channelId=88883082
+#EXTINF:-1 tvg-logo="https://cdn.aptoide.com/imgs/e/1/7/e178f644e62910139391db5c4f83877e_icon.png" id="" group-title="Rakuten TV",FilmRise Les Routes du Paradis (720p)
+https://d39g1vxj2ef6in.cloudfront.net/v1/master/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod-rakuten-stitched/master.m3u8?ads.xumo_channelId=88883083
+#EXTINF:-1 tvg-logo="https://cdn.aptoide.com/imgs/e/1/7/e178f644e62910139391db5c4f83877e_icon.png" id="" group-title="Rakuten TV",FilmRise Séries France (720p)
+https://d39g1vxj2ef6in.cloudfront.net/v1/master/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod-rakuten-stitched/master.m3u8?ads.xumo_channelId=88883033
+#EXTINF:-1 tvg-logo="https://cdn.aptoide.com/imgs/e/1/7/e178f644e62910139391db5c4f83877e_icon.png" id="" group-title="Rakuten TV",FilmRise Z Nation France (720p)
+https://d39g1vxj2ef6in.cloudfront.net/v1/master/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod-rakuten-stitched/master.m3u8?ads.xumo_channelId=88883103
+#EXTINF:-1 tvg-logo="https://cdn.aptoide.com/imgs/e/1/7/e178f644e62910139391db5c4f83877e_icon.png" id="CineNanar.fr@SD" group-title="Rakuten TV",Zylo Ciné Nanar (1080p)
+https://zylo-cinenanar-rakuten.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://cdn.aptoide.com/imgs/e/1/7/e178f644e62910139391db5c4f83877e_icon.png" id="CineWestern.fr@SD" group-title="Rakuten TV",Zylo Ciné Western (1080p)
+https://amg00711-zylo-amg00711c8-rakuten-uk-2686.playouts.now.amagi.tv/playlist/amg00711-zylofast-cinewestern-rakutenuk/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://cdn.aptoide.com/imgs/e/1/7/e178f644e62910139391db5c4f83877e_icon.png" id="EmotionL.fr@SD" group-title="Rakuten TV",Zylo Emotion' L (1080p)
+https://rakutenaa-zylo-emotional-rakuten-r1zkm.amagi.tv/playlist/rakutenAA-zylo-emotional-rakuten/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://cdn.aptoide.com/imgs/e/1/7/e178f644e62910139391db5c4f83877e_icon.png" id="FrequenceNovelas.fr@SD" group-title="Rakuten TV",Zylo Fréquence Novelas (1080p)
+https://d20oth1416y9a1.cloudfront.net/playlist/amg00711-zylofast-frequencenovelas-rakutenus/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://cdn.aptoide.com/imgs/e/1/7/e178f644e62910139391db5c4f83877e_icon.png" id="IntoCrime.fr@SD" group-title="Rakuten TV",Zylo Into Crime (1080p)
+https://amg00711-zylo-amg00711c10-rakuten-fr-6731.playouts.now.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://cdn.aptoide.com/imgs/e/1/7/e178f644e62910139391db5c4f83877e_icon.png" id="ScreamIN.fr@SD" group-title="Rakuten TV",Zylo ScreamIN (1080p)
+https://rakutenaa-zylo-screamin-rakuten-p11ej.amagi.tv/playlist/rakutenAA-zylo-screamin-rakuten/playlist.m3u8
+########################################################################################SONY ONE TV####################################################################################
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/j5bwDWt9/SONY-ONE-TV.jpg" id="SonyOneBlacklist.fr@HD" group-title="Sony One TV",Sony One Blacklist (1080p)
+https://06cb85ad6ccb4a6b97f561e62d16ad3f.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-822-FR-SONYONETHEBLACKLIST-LG_FR/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/j5bwDWt9/SONY-ONE-TV.jpg" id="SonyOneBlacklist.fr@HD" group-title="Sony One TV",Sony One Blacklist (1080p)
+https://d1x87j1jmcypab.cloudfront.net/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/j5bwDWt9/SONY-ONE-TV.jpg" id="SonyOneFavoris.fr@HD" group-title="Sony One TV",Sony One Favoris (1080p)
+https://49d735318d6b4c30a24a7997ea594e1b.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-820-FR-SONYONEFAVORIS-LG_FR/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/j5bwDWt9/SONY-ONE-TV.jpg" id="SonyOneFavoris.fr@HD" group-title="Sony One TV",Sony One Favoris (1080p)
+https://d21fkiqbljd83t.cloudfront.net/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/j5bwDWt9/SONY-ONE-TV.jpg" id="SonyOneHitsAction.fr@HD" group-title="Sony One TV",Sony One Hits Action (1080p)
+https://5098a8b860504a3690fd2e7c0a18d68f.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-817-FR-SONYONEHITSACTION-LG_FR/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/j5bwDWt9/SONY-ONE-TV.jpg" id="SonyOneHitsAction.fr@HD" group-title="Sony One TV",Sony One Hits Action (1080p)
+https://d1tvu4639eiqii.cloudfront.net/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/j5bwDWt9/SONY-ONE-TV.jpg" id="SonyOneHitsComedie.fr@HD" group-title="Sony One TV",Sony One Hits Comedie (1080p)
+https://7aa9671895264ec9a384dfed1b992171.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-818-FR-SONYONEHITSCOMDIE-LG_FR/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/j5bwDWt9/SONY-ONE-TV.jpg" id="SonyOneHitsComedie.fr@HD" group-title="Sony One TV",Sony One Hits Comedie (1080p)
+https://d3nvxupr08boay.cloudfront.net/playlist.m3u8
+###########################################################JEUNESSE###########################################################
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/e/e3/2024_Disney_Jr._Logo.svg" group-title="Jeunesse",Disney Jr. (1080p)
+http://151.80.18.177:86/Disney_Junior_HD/index.m3u8
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Gulli_logo_2023.png/330px-Gulli_logo_2023.png" tvg-country="France" group-title="Jeunesse",Gulli
+https://sr-m6web.live.6cloud.fr/out/v1/6play/6play-gulli/cmaf_q2hyb21h/hls-short-sd.m3u8
+#EXTINF:-1 tvg-id="Boomerang.fr@HD" group-title="Jeunesse",Boomerang HD (720p)
+http://41.205.93.154/BOOMERANG/index.m3u8
+#EXTINF:-1 channel-id="FR2200004HP" tvg-id="FR2200004HP" tvg-chno="4806" tvg-name="Masha et Michka" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR2200004HP_20260721T035836SQUARE.png" group-title="Jeunesse",Masha et Michka
+https://doubo-proxy.noshotbin.workers.dev/?url=https%3A%2F%2Fd3dvmt4bbo7u1a.cloudfront.net%2Fv1%2Fmanifest%2F3722c60a815c199d9c0ef36c5b73da68a62b09d1%2Fpb-725m26ad72mjm%2F52acde18-374c-424d-86e7-22eadda6e52c%2F3.m3u8
+#EXTINF:-1 tvg-id="Nickelodeon.fr@SD" group-title="Jeunesse",Nickelodeon (720p)
+https://r.eu.cdn-redge.media/livehls/oeu/mt/live/nickelodeon/live.livx/playlist.m3u8
+#EXTINF:-1 tvg-id="NickelodeonJunior.fr@SD" group-title="Jeunesse",Nickelodeon Junior (720p)
+https://r.eu.cdn-redge.media/livehls/oeu/mt/live/nickelodeon_junior/live.livx/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/c/c4/Nicktoons_2023_Alternative_Logo.png" tvg-id="Nicktoons.fr@SD" group-title="Jeunesse",Nicktoons (720p)
+https://r.eu.cdn-redge.media/livehls/oeu/mt/live/nicktoons/live.livx/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://time2replay.com/wp-content/uploads/2023/05/supertoons-direct.jpg" tvg-country="France" group-title="Jeunesse",Supertoons
+https://d37aiu112stb78.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-l64mdrsnz9wn3/feed/samsung/streams/SUPERTOONS_FR/master.m3u8?token=737aa2c3f17862a448f403cd2ac2b5ef1a0c413e1cf080a13a19cea99119221f
+#EXTINF:-1 tvg-logo="https://m.media-amazon.com/images/S/pv-target-images/61633a60b83c39718b80c718ad9b6a346a73cb3961813446fc0da382b71d02a6.jpg" tvg-country="France" group-title="Jeunesse",Caillou
+https://do7nccdsswstc.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-1aso0bc668saa/a5233c83-f772-4a81-959a-45ec7877ef61/5.m3u8
+#EXTINF:-1 tvg-logo="https://m.media-amazon.com/images/I/51s-YfZ2TlS.png" tvg-country="France" group-title="Jeunesse",ADN
+https://d3b73b34o7cvkq.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-gz2sgqzp076kf/adn.m3u8
+#EXTINF:-1 tvg-logo="https://images-0.rakuten.tv/storage/global-live-channel/translation/artwork/886ddc52-f992-424e-8816-bccf42f4e3af-width200-quality90.jpeg" tvg-country="France" group-title="Jeunesse",Mr. Bean
+https://amg00627-amg00627c31-rakuten-fr-3991.playouts.now.amagi.tv/playlist/amg00627-banijayfast-mrbeanfrcc-rakutenfr/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://images.pluto.tv/channels/5ffc8c345822750007e167de/colorLogoPNG.png" group-title="Jeunesse",Bob l'éponge (720p)
+https://jmp2.uk/plu-66588931a3865300085ca800.m3u8
+#EXTINF:-1 tvg-logo="https://images.pluto.tv/channels/5f8ecc1b37867f00071469e9/colorLogoPNG.png" group-title="Jeunesse",Tortues Ninja TV (720p)
+https://jmp2.uk/plu-5f8ecc1b37867f00071469e9.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/XsvbAWR.png" group-title="Jeunesse",One Piece
+https://jmp2.uk/plu-69affcad8940750a23a7231a.m3u8
+#EXTINF:-1 tvg-logo="https://images.pluto.tv/channels/609e7e423e9173000706a681/colorLogoPNG_1750147033956.png" group-title="Jeunesse",Pluto TV Kids Classics (720p)
+https://jmp2.uk/plu-609e7e423e9173000706a681.m3u8
+#EXTINF:-1 tvg-logo="https://images.pluto.tv/channels/611e6ddc7fcd580007d1eb5f/colorLogoPNG_1748852055317.png" group-title="Jeunesse",Pluto TV Kids Club
+https://jmp2.uk/plu-611e6ddc7fcd580007d1eb5f.m3u8
+#EXTINF:-1 tvg-logo="https://images.pluto.tv/channels/652557d93fd33c000802f995/colorLogoPNG_1733440546104.png" group-title="Jeunesse",Pluto TV Super Kids
+https://jmp2.uk/plu-652557d93fd33c000802f995.m3u8
+#EXTINF:-1 tvg-logo="https://images.pluto.tv/channels/6880aa28164eb4890282e803/colorLogoPNG_1760522020317.png" group-title="Jeunesse",Pluto TV Toons (720p)
+https://jmp2.uk/plu-5f8eba14a4ffb8000764e950.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/fVVKpmk.png" group-title="Jeunesse",TiVi5 Monde [Geo-blocked]
+https://ott.tv5monde.com/Content/HLS/Live/channel(tivi5)/variant.m3u8
+#EXTINF:-1 tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR3400004L5_20251230T031031SQUARE.png" tvg-country="France" group-title="Jeunesse",100% Kidz
+https://amg02162-amg02162c4-samsung-fr-10083.playouts.now.amagi.tv/ts-eu-w1-n2/playlist/amg02162-newenconnect-kidschannel-samsungfr/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Cartoonito_-_Logo_2021.svg/330px-Cartoonito_-_Logo_2021.svg.png" tvg-country="France" group-title="Jeunesse",Cartoonito
+https://tvradiozap.eu/tools/cof-m3u8.php/yt/UCjSg0PDVShgNIfEC8FEdXzA.m3u8
+#EXTINF:-1 tvg-logo="https://images.pluto.tv/channels/68b16d2282862c1f067dc763/thumbnail_1760383271593.jpg" tvg-country="France" group-title="Jeunesse",Les Schtroumpfs
+https://jmp2.uk/plu-68b16d2282862c1f067dc763.m3u8
+#EXTINF:-1 tvg-id="Mangas.fr@SD" group-title="Jeunesse" tvg-logo="https://i.postimg.cc/MHGPwB8v/4deb2a7c-f6c9-41e8-8508-4a832ac41a0a.png",Mangas (720p)
+https://r.eu.cdn-redge.media/livehls/oeu/mt/live/mangas/live.livx/playlist.m3u8
+==========================================================================Algerian TV=============================================================================
+#EXTINF:-1 tvg-logo="https://i.imgur.com/vyVEXYL.png" tvg-id="AL24News.dz@SD" group-title="Algerian TV",AL24 News
+https://cdn.live.easybroadcast.io/abr_corp/66_al24_u4yga6h/corp/66_al24_u4yga6h_240p/chunks.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="Berbere TV" tvg-logo="https://i.imgur.com/Uc2PAmL.png" group-title="Algerian TV",Berbere TV
+https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=http%3A%2F%2Fedge01.cdn.omxx.net%2Flive%2Ffr%2Ffr%2Funit%2Fberbere_tv%2Ftracks-v1a1%2Fmono.ts.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/Ki3ySUE.png" tvg-id="CNA.dz@SD" group-title="Algerian TV",CNA (360p) [Not 24/7]
+https://live.creacast.com/cna/stream/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/Ki3ySUE.png" tvg-id="CNA.dz@SD" group-title="Algerian TV",CNA (Chaîne Nord Africaine) (360p) [Not 24/7]
+https://live.creacast.com/cna/smil:cna.smil/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/cDkIDIA.png" tvg-id="ElHeddafTV.dz@SD" group-title="Algerian TV",El-Heddaf TV (1080p)
+https://live.elheddaftv.com:8081/elheddaftv/index.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/NKR8WFq.png" tvg-id="ElwataniaTV.dz@SD" group-title="Algerian TV",Elwatania TV (1080i)
+https://livesstream.work.gd:5443/WebRTCApp/streams/stream.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/VEb631f.png" tvg-id="TV2.dz@SD" group-title="Algerian TV",TV2 (1080p)
+http://185.9.2.18/chid_347/index.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/VEb631f.png" tvg-id="TV2.dz@SD" group-title="Algerian TV",TV2
+https://r.eu.cdn-redge.media/livehls/oeu/mt/live/canal_algerie/live.livx/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/EQTGCbm.png" tvg-id="TV3.dz@SD" group-title="Algerian TV",TV3 (1080p)
+http://edge01.cdn.omxx.net/live/ar/dz/xx/a3/index.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/C0s1I8w.png" tvg-id="ElHayatTV.dz@SD" group-title="Algerian TV",El Hayat TV (1080p)
+http://edge01.cdn.omxx.net/live/ar/dz/xx/el_hayat_algerie/index.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/33rf7KV.png" tvg-id="EchoroukTV.dz@SD" group-title="Algerian TV",Echorouk TV (1080p)
+http://edge01.cdn.omxx.net/live/ar/dz/xx/echoruk/index.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/TNtjYcw.png" tvg-id="EchoroukNews.dz@SD" group-title="Algerian TV",Echorouk News (1080p)
+http://edge01.cdn.omxx.net/live/ar/dz/xx/echoruk_news/index.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/C0TCA1s.png" tvg-id="EnnaharTV.dz@SD" group-title="Algerian TV",Ennahar TV (1080p)
+http://edge01.cdn.omxx.net/live/ar/dz/xx/ennahar_tv_algerie/index.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/7c1JjCd.png" tvg-id="ElBiladTV.dz@SD" group-title="Algerian TV",El Bilad TV (1080p)
+http://edge01.cdn.omxx.net/live/ar/dz/xx/el_bilad/index.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/RvfNxIw.png" tvg-id="BahiaTV.dz@SD" group-title="Algerian TV",Bahia TV (1080p)
+http://edge01.cdn.omxx.net/live/ar/dz/xx/bahia/index.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/wluVKm3.png" tvg-id="OneTV.dz@SD" group-title="Algerian TV",One TV (1080p)
+http://edge01.cdn.omxx.net/live/ar/dz/xx/one/index.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/507piHp.png" tvg-id="4KidsTV.dz@SD" group-title="Algerian TV",4Kids TV (1080p)
+http://edge01.cdn.omxx.net/live/ar/dz/xx/algerian_4kids/index.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/L8UPGPC.png" tvg-id="AmouYazidTV.dz@SD" group-title="Algerian TV",Amou Yazid TV (576p)
+http://mkstream.servehttp.com:1940/AmouYazid/ay1/playlist.m3u8
+
+##################################################################NEWS###############################################################################################################
+#EXTINF:-1 tvg-logo="https://i.imgur.com/vyVEXYL.png" group-title="News",AL24 News
+https://cdn.live.easybroadcast.io/abr_corp/66_al24_u4yga6h/corp/66_al24_u4yga6h_240p/chunks.m3u8
+#EXTINF:-1 tvg-logo="https://shahid.mbc.net/mediaObject/a4c125db-ede8-4970-9eed-963948c78651?height=auto&width=512&croppingPoint=&version=1&type=png" group-title="News",Al Arabiya (1080p)
+https://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/WcRlHQm.png" group-title="News",Al Ekhbariya (1080p)
+https://shd-gcp-live.edgenextcdn.net/live/bitmovin-al-ekhbaria/297b3ef1cd0633ad9cfba7473a686a06/index.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/De4SEWE.png" group-title="News",Al Hadath (1080p)
+https://shd-gcp-live.edgenextcdn.net/live/bitmovin-hadath/2ff87ec4c2f3ede35295a20637d9f8fd/index.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/7bRVpnu.png" group-title="News",Al Jazeera (1080p)
+https://live-hls-apps-aja-fa.getaj.net/AJA/01.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/miq8O1Q.png" group-title="News",Al Jazeera 2 (1080p)
+https://live-hls-web-aja2-gcp.thehlive.com/AJA2/index.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/X80DQvF.png" group-title="News",Al Jazeera Mubasher (1080p)
+https://live-hls-apps-ajm-fa.getaj.net/AJM/index.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/LMCcIZ2.png" group-title="News",Al Jazeera Mubasher 24 (1080p)
+https://live-hls-apps-ajm24-fa.getaj.net/AJM24/index.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/nJmi6G6.png" group-title="News",Al Jazeera Mubasher Broadcast 2 (1080p)
+https://live-hls-apps-ajm2-fa.getaj.net/AJM2/index.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/PeAcXB9.png" group-title="News",Al-Sharqiya News (1080p)
+https://indexforce.com/newshighres/mystream/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/bqRC3sl.png" group-title="News",Asharq News (1080p)
+https://live-news.asharq.com/asharq.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/ScyTG6P.png" group-title="News",BBC Arabic (720p)
+https://vs-cmaf-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_arabic_tv/pc_hd_abr_v2.mpd
+#EXTINF:-1 tvg-logo="https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_FRANCE_24/images/LOGO_HD/image.png" group-title="News",France 24 Arabic (1080p)
+https://live.france24.com/hls/live/2037222-b/F24_AR_HI_HLS/master_5000.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/SvjU4h6.png" group-title="News",Sky News Arabia (1080p)
+https://live-stream.skynewsarabia.com/c-horizontal-channel/horizontal-stream/index.m3u8
+#EXTINF:-1 tvg-logo="https://alloforfait.fr/wp-content/uploads/2024/03/logo-bfm2-300x200.jpg" group-title="News",BFM2 (1080p)
+#EXTVLCOPT:http-referrer=https://tvradiozap.eu/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0
+https://tvradiozap.eu/1110
+#EXTINF:-1 tvg-logo="https://i.imgur.com/YJCcczD.png" group-title="News",BFM TV (1080p)
+#EXTVLCOPT:http-referrer=https://tvradiozap.eu/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0
+https://tvradiozap.eu/727
+#EXTINF:-1 tvg-logo="https://i.imgur.com/sSNhk2g.png" group-title="News",CNews (1080p)
+#EXTVLCOPT:http-referrer=https://tvradiozap.eu/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0
+https://tvradiozap.eu/642
+#EXTINF:-1 tvg-logo="https://i.imgur.com/8t9mdg9.png" group-title="News",Euronews French (720p)
+https://2f6c5bf4.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmxheHhUVi1ldV9FdXJvbmV3c0ZyYW5jYWlzX0hMUw/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/u8N6uoj.png" group-title="News",France 24 French (1080p)
+https://tvradiozap.eu/671
+#EXTINF:-1 tvg-logo="https://i.imgur.com/DED8EXs.png" group-title="News",LCI HD (1080p)
+#EXTVLCOPT:http-referrer=https://tvradiozap.eu/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0
+https://tvradiozap.eu/899
+
+
