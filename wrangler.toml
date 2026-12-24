@@ -1,8 +1,0 @@
-name = "pluto-samsung-worker"
-main = "src/index.js"
-compatibility_date = "2025-12-01"
-
-[vars]
-PLUTO_REGION = "FR"
-SAMSUNG_DEFAULT_REGION = "fr"
-SESSION_TTL_SECONDS = "240"
