@@ -9,7 +9,7 @@ https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=http%3A%2F%2Fedge02.c
 #EXTINF:-1 tvg-id="FR2400001TP" tvg-name="BBC Top Gear France" tvg-language="fr" tvg-country="FR" tvg-logo="https://logos-world.net/wp-content/uploads/2023/04/Top-Gear-Logo-2002.png" group-title="Docs & Replay",BBC Top Gear France (1080p)
 https://amg00793-amg00793c45-rakuten-fr-5539.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR3900002FW_20260310T031715SQUARE.png" tvg-country="France" group-title="Docs & Replay",Au coeur du danger
-https://d2n1sxwoprdpda.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-mu1qde0x8hs1m/AuCoeurDuDanger_FR.m3u8
+https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=https%3A%2F%2Fpb-k9hvrf5sk66ra.akamaized.net%2Fv1%2Fmanifest%2F3722c60a815c199d9c0ef36c5b73da68a62b09d1%2Fpb-k9hvrf5sk66ra%2Fd1d2e841-2525-4a54-ac76-1b9c0a5a2d60%2F1.m3u8
 #EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/f/f4/National_Geographic_Logo_2016.png" tvg-id="" group-title="Docs & Replay",NATIONAL GEOGRAPHIC
 #EXTVLCOPT:http-referrer=https://www.stream4free.tv/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
@@ -47,7 +47,7 @@ https://stream.ads.ottera.tv/playlist.m3u8?network_id=15226
 #EXTINF:-1 tvg-id="Animaux.fr@SD" group-title="Docs & Replay" tvg-logo="https://i.postimg.cc/MHGPwB8v/4deb2a7c-f6c9-41e8-8508-4a832ac41a0a.png",Animaux (720p)
 https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=https%3A%2F%2Fn-2-1.eu.cdn-redge.media%2Flivehls%2Foeu%2Fmt%2Flive%2Fanimaux%2Flive.livx%2Fplaylist.m3u8%3Fbitrate%3D1192000%26audioId%3D1%26videoId%3D12
 #EXTINF:-1 tvg-id="ChassePeche.fr@SD" group-title="Docs & Replay" tvg-logo="https://i.postimg.cc/MHGPwB8v/4deb2a7c-f6c9-41e8-8508-4a832ac41a0a.png",Chasse & Peche (540p)
-https://r.eu.cdn-redge.media/livehls/oeu/mt/live/chasse_et_peche/live.livx/playlist.m3u8
+https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=https%3A%2F%2Fn-2-1.eu.cdn-redge.media%2Flivehls%2Foeu%2Fmt%2Flive%2Fchasse_et_peche%2Flive.livx%2Fplaylist.m3u8%3Fbitrate%3D3192000%26audioId%3D1%26videoId%3D8
 #EXTINF:-1 tvg-id="UshuaiaTV.fr@SD" group-title="Docs & Replay" tvg-logo="https://i.postimg.cc/MHGPwB8v/4deb2a7c-f6c9-41e8-8508-4a832ac41a0a.png",Ushuaia TV (720p)
 https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=https%3A%2F%2Fn-2-1.eu.cdn-redge.media%2Flivehls%2Foeu%2Fmt%2Flive%2Fushuaia%2Flive.livx%2Fplaylist.m3u8%3Fbitrate%3D5192000%26audioId%3D1%26videoId%3D4
 #EXTINF:-1 tvg-id="CrimeDistrict.fr@SD" group-title="Docs & Replay" tvg-logo="https://i.postimg.cc/MHGPwB8v/4deb2a7c-f6c9-41e8-8508-4a832ac41a0a.png",Crime District (540p)
@@ -65,7 +65,7 @@ https://jmp2.uk/stvp-FR2600010LM
 #EXTINF:-1 channel-id="FR26000146V" tvg-id="FR26000146V" tvg-chno="4513" tvg-name="Cuisine Ouverte" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR26000146V_20261208T061404SQUARE.png" group-title="Docs & Replay",Cuisine Ouverte
 https://jmp2.uk/stvp-FR26000146V
 #EXTINF:-1 channel-id="FR1400002XF" tvg-id="FR1400002XF" tvg-chno="4293" tvg-name="Faites entrer l'accusé" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR1400002XF_20251111T012047SQUARE.png" group-title="Docs & Replay",Faites entrer l'accusé
-https://jmp2.uk/stvp-FR1400002XF
+https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=https%3A%2F%2Fd19baroazz7jh.cloudfront.net%2Fv1%2Fmanifest%2F3722c60a815c199d9c0ef36c5b73da68a62b09d1%2Fcc-vz6iuw13jnx7c%2Fda7a6fa4-b13f-4951-84ec-03260cbc9514%2F3.m3u8
 #EXTINF:-1  tvg-logo="https://images.pluto.tv/channels/67b4b4a21a5ca760802d25fd/colorLogoPNG_1747394750060.png" group-title="Docs & Replay",Adjugé vendu !
 https://jmp2.uk/plu-64bab8ba5dc1660008969b5a.m3u8
 #EXTINF:-1 tvg-logo="https://worldscreen.com/wp-content/uploads/2024/10/TV5MondeVoyage-Logo-1024.jpg" tvg-country="France" group-title="Docs & Replay",TV5Monde+ Voyage
