@@ -97,7 +97,7 @@ https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00090-blueantmedia-naturetime-samsu
 #EXTINF:-1 tvg-logo="https://www.terramater.at/wp-content/uploads/2024/11/Terra-Mater-Wild.jpg" tvg-country="France" group-title="Docs & Replay",Terra Mater Wild
 https://44cd3c95.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWZyX1RlcnJhTWF0ZXJXSUxERlJfSExT/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://static.wikia.nocookie.net/logopedia/images/e/ea/Logo_the_explorer_bleu.svg/revision/latest" tvg-country="France" group-title="Docs & Replay",The Explorers
-https://streams2.sofast.tv/ptnr-whaletv/title-THE_EXPLORERS_FRE_WHALETV/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/162b99f9-461b-4657-b6da-8674273e29d6/manifest.m3u8
+https://iptv-resolver.cyberasuskarim.workers.dev/tvradiozap?url=https%3A%2F%2Fstreams2.sofast.tv%2Fptnr-whaletv%2Ftitle-THE_EXPLORERS_FRE_WHALETV%2Fv1%2Fmaster%2F611d79b11b77e2f571934fd80ca1413453772ac7%2F162b99f9-461b-4657-b6da-8674273e29d6%2Fmanifest.m3u8
 #EXTINF:-1 tvg-logo="https://images.pluto.tv/channels/60925a44f0350600075a1fdc/colorLogoPNG.png" group-title="Docs & Replay",Pluto TV Animaux
 https://jmp2.uk/plu-60925a44f0350600075a1fdc.m3u8
 #EXTINF:-1 tvg-logo="https://images.pluto.tv/channels/611e7811eb9daf000764cbfd/colorLogoPNG.png" group-title="Docs & Replay",Pluto TV Aventure
@@ -146,8 +146,6 @@ https://d1bl6tskrpq9ze.cloudfront.net/hls/master.m3u8?ads.xumo_channelId=9999444
 https://d1hyfk3twnpijh.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-avx3hcmvfvp8q/index.m3u8
 #EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/fr/d/d1/Faites_entrer_l%27accus%C3%A9_-_logo_2.png" id=" group-title="Docs & Replay"Faites entrer l'accusé
 https://jmp2.uk/plu-662a622b5e2370000800f392.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/9/93/Zone_interdite_2014.jpg" group-title="Docs & Replay",Zone Interdite
-https://jmp2.uk/plu-66f55cf2483d460008f68746.m3u8
 #EXTINF:-1 tvg-logo="https://images.squarespace-cdn.com/content/v1/553f926ce4b0a46bddb4baf6/1561374992682-AQP12A8997URCIOMDY5I/ARTE-seul-2.png" tvg-country="France" group-title="Docs & Replay",Arte
 https://tvradiozap.eu/tools/m3u-m3u8.php/para/arte.m3u8
 #EXTINF:-1 tvg-logo="https://fr.webedia-group.com/wp-content/uploads/sites/6/2022/04/5396-epicurieux-orig-5.png" tvg-country="France" group-title="Docs & Replay",Epicurieux
