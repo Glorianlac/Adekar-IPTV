@@ -39,7 +39,7 @@ https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=https%3A%2F%2Fdr9a4sa
 #EXTINF:-1 tvg-logo="https://static-cdn.tv.sfr.net/data/img/apps/edito/attachment/animation/tile/logoschaines169rmcstorycouleurs.png" tvg-country="France" group-title="Docs & Replay",RMC Story
 https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=https%3A%2F%2Fd15aro46bnpfm8.cloudfront.net%2Fv1%2Fmanifest%2F3722c60a815c199d9c0ef36c5b73da68a62b09d1%2Fcc-fqkqiax1078up%2F62138449-8365-472d-802c-41560793e156%2F1.m3u8
 #EXTINF:-1 tvg-logo="https://static-cdn.tv.sfr.net/data/img/apps/edito/attachment/animation/tile/imgrectangle1920RMCJDCVmin.jpg" tvg-country="France" group-title="Docs & Replay",RMC J'irai dormir chez vous
-https://dltlq2xit8olv.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-htbn65lnpv00c/Jirai_dormir_chez_vous_FR.m3u8
+https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=https%3A%2F%2Fd48oo3kvzguvw.cloudfront.net%2Fv1%2Fmanifest%2F3722c60a815c199d9c0ef36c5b73da68a62b09d1%2Fpb-n3hcjmyqpnkvf%2F8ce46806-0ae2-480f-846f-f9c80621e638%2F2.m3u8
 #EXTINF:-1 tvg-logo="https://static-cdn.tv.sfr.net/data/img/apps/edito/attachment/animation/tile/imgrectangle10920BFMGrandsreportages.jpg" tvg-country="France" group-title="Docs & Replay",BFM Grands Reportages
 https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_GRANDSREPORTAGES/index.m3u8
 #EXTINF:-1 tvg-logo="https://tvradiozap.eu/tv/logos/missionintervention.jpg" tvg-country="France" group-title="Docs & Replay",Mission Intervention
