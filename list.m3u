@@ -1,31 +1,153 @@
-#EXTM3U
-#EXTINF:-1 tvg-id="" group-title="Doc+",NATIONAL GEOGRAPHIC
+#EXTM3U url-tvg="https://github.com/matthuisman/i.mjh.nz/raw/master/SamsungTVPlus/fr.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_FR1.xml.gz,https://epg.pw/xmltv/epg_FR.xml.gz,https://epg.pw/xmltv/epg_AR.xml.gz"
+#######################################################################################Docs & Replay#######################################################################################################
+#EXTINF:-1 tvg-id="FR2400001TP" tvg-name="BBC Top Gear France" tvg-language="fr" tvg-country="FR" tvg-logo="https://logos-world.net/wp-content/uploads/2023/04/Top-Gear-Logo-2002.png" group-title="Docs & Replay",BBC Top Gear France (1080p)
+https://amg00793-amg00793c45-rakuten-fr-5539.playouts.now.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR3900002FW_20260310T031715SQUARE.png" tvg-country="France" group-title="Docs & Replay",Au coeur du danger
+https://d2n1sxwoprdpda.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-mu1qde0x8hs1m/AuCoeurDuDanger_FR.m3u8
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/fr/a/ab/Logo_Discovery-Channel.png" tvg-id="DiscoveryChannel.fr@SD" group-title="Docs & Replay",Discovery Channel
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36
+https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=http%3A%2F%2Fedge01.cdn.omxx.net%2Flive%2Ffr%2Ffr%2Fdiscovery%2Fdiscovery_world%2Ftracks-v1%2Fmono.ts.m3u8
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/1/18/Logo_id.png" tvg-id="InvestigationDiscovery.fr@SD" group-title="Docs & Replay",Investigation Discovery
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36
+http://192.99.186.30/stream/81/index.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="Planete+" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/4/41/Planete_plus_hd.png" group-title="Docs & Replay",Planete+
+https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=http%3A%2F%2Fedge01.cdn.omxx.net%2Flive%2Ffr%2Ffr%2Funit%2Fplanete%2Ftracks-v1a1%2Fmono.ts.m3u8
+
+#EXTINF:-1 tvg-id="" tvg-name="Planete+ Aventure" tvg-logo="https://upload.wikimedia.org/wikipedia/fr/f/f6/Planeteplusaventure.png" group-title="Docs & Replay",Planete+ Aventure
+https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=http%3A%2F%2Fedge01.cdn.omxx.net%2Flive%2Ffr%2Ffr%2Funit%2Fplanete_a_e_hd%2Ftracks-v1a1%2Fmono.ts.m3u8
+
+#EXTINF:-1 tvg-id="" tvg-name="Planete+ Crime" tvg-logo="https://upload.wikimedia.org/wikipedia/fr/d/dd/Planetepluscrime.png" group-title="Docs & Replay",Planete+ Crime
+https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=http%3A%2F%2Fedge01.cdn.omxx.net%2Flive%2Ffr%2Ffr%2Funit%2Fplan_te_crime%2Ftracks-v1a1%2Fmono.ts.m3u8
+
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/f/f4/National_Geographic_Logo_2016.png" tvg-id="" group-title="Docs & Replay",NATIONAL GEOGRAPHIC
 #EXTVLCOPT:http-referrer=https://www.stream4free.tv/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
 https://iptv-resolver.cyberasuskarim.workers.dev/stream/national-geographic.m3u8
-#EXTINF:-1 tvg-id="" group-title="Doc+",L' Univers et ses Mystères
+
+#EXTINF:-1 tvg-logo="" tvg-id="" group-title="Docs & Replay",L' Univers et ses Mystères
 #EXTVLCOPT:http-referrer=https://www.stream4free.tv/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
 https://iptv-resolver.cyberasuskarim.workers.dev/stream/l-univers-et-ses-mysteres.m3u8
-#EXTINF:-1 tvg-id="" group-title="Doc+",La chaine Nature
+
+#EXTINF:-1 tvg-logo="" tvg-id="" group-title="Docs & Replay",La chaine Nature
 #EXTVLCOPT:http-referrer=https://www.stream4free.tv/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
 https://iptv-resolver.cyberasuskarim.workers.dev/stream/nature-hd.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Au Cœur du Danger" tvg-logo="" group-title="Doc+",Au Cœur du Danger
-https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=https%3A%2F%2Fpb-k9hvrf5sk66ra.akamaized.net%2Fv1%2Fmanifest%2F3722c60a815c199d9c0ef36c5b73da68a62b09d1%2Fpb-k9hvrf5sk66ra%2F6dfdd353-7864-423f-90ac-b81e0ff54095%2F3.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="France 2" tvg-logo="" group-title="Doc+",France 2
-https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=https%3A%2F%2Fn-5-1.eu.cdn-redge.media%2Flivehls%2Foeu%2Fmt%2Flive%2Ffrance_2%2Flive.livx%2Fplaylist.m3u8%3Fbitrate%3D8192000%26audioId%3D1%26videoId%3D0
-#EXTINF:-1 tvg-id="" tvg-name="France 3" tvg-logo="" group-title="Doc+",France 3
-https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=https%3A%2F%2Fn-5-2.eu.cdn-redge.media%2Flivehls%2Foeu%2Fmt%2Flive%2Ffrance_3%2Flive.livx%2Fplaylist.m3u8%3Fbitrate%3D5192000%26audioId%3D1%26videoId%3D4
-#EXTINF:-1 tvg-id="" tvg-name="France 4" tvg-logo="" group-title="Doc+",France 4
-https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=https%3A%2F%2Fn-2-1.eu.cdn-redge.media%2Flivehls%2Foeu%2Fmt%2Flive%2Ffrance_4%2Flive.livx%2Fplaylist.m3u8%3Fbitrate%3D5192000%26audioId%3D1%26videoId%3D4
-#EXTINF:-1 tvg-id="" tvg-name="France 5" tvg-logo="" group-title="Doc+",France 5
-https://iptv-resolver.cyberasuskarim.workers.dev/stream/france-5-live.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="M6 FR" tvg-logo="" group-title="Doc+",M6 FR
-#EXTVLCOPT:http-referrer=https://www.tvradiozap.com/
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
-https://iptv-resolver.cyberasuskarim.workers.dev/proxy?url=https%3A%2F%2Fr.eu.cdn-redge.media%2Flivehls%2Foeu%2Fmt%2Flive%2Fm6_fr%2Flive.livx%2Fplaylist.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="VASCO" tvg-logo="" group-title="Doc+",VASCO
-#EXTVLCOPT:http-referrer=https://www.tvradiozap.com/
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
-https://iptv-resolver.cyberasuskarim.workers.dev/proxy?url=https%3A%2F%2Fedge13.vedge.infomaniak.com%2Flivecast%2Fik%3Abazikafrica%2Fchunklist_w1630387929.m3u8
+
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/GhwyNSZX/PLUTO-TV.jpg" id="PlutoTVInside.de@FR" group-title="Docs & Replay",Pluto TV Inside
+https://jmp2.uk/plu-5f8ed3892ed7bb000741a1d2.m3u8
+#EXTINF:-1 tvg-logo="https://static-cdn.tv.sfr.net/data/img/apps/edito/attachment/animation/tile/imgrectangle1920RMCWowmin.jpg" tvg-country="France" group-title="Docs & Replay",RMC Wow
+https://d225rs9gbjxb5j.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-bdlabwqcrqc2n/RMC_Wow_FR.m3u8
+#EXTINF:-1 tvg-logo="https://static-cdn.tv.sfr.net/data/img/apps/edito/attachment/animation/tile/imgrectangle1920RMCMecanicmin.jpg" tvg-country="France" group-title="Docs & Replay",RMC Mecanic
+https://d31lyfwi8gzfyr.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-ebepfdmg74kzh/RMC_MECANIC_FR.m3u8
+#EXTINF:-1 tvg-logo="https://static-cdn.tv.sfr.net/data/img/apps/edito/attachment/animation/tile/logoschaines169rmcdecouvertecouleurs.png" tvg-country="France" group-title="Docs & Replay",RMC Découverte
+https://d16zzycxcd0m0r.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-hixvx5kymecr9/RMC_Decouverte_FR.m3u8
+#EXTINF:-1 tvg-logo="https://static-cdn.tv.sfr.net/data/img/apps/edito/attachment/animation/tile/imgrectangle1920RMCMystere.jpg" tvg-country="France" group-title="Docs & Replay",RMC Mystère
+https://d2mey07nrym09f.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-zzv8u40ihzmq2/RMC_MYSTERE_FR.m3u8
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/RMC_Life_logo_2025.svg/330px-RMC_Life_logo_2025.svg.png" tvg-country="France" group-title="Docs & Replay",RMC Life
+https://d3dcdjv6dx07iz.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-eaaww2dyp3iih/RMC_Life_FR.m3u8
+#EXTINF:-1 tvg-logo="https://static-cdn.tv.sfr.net/data/img/apps/edito/attachment/animation/tile/imgrectangle1920RMCAlertesecours.jpg" tvg-country="France" group-title="Docs & Replay",RMC Alerte Secours
+https://d18py9aevgxe9g.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-7m4nvp688td5a/RMC_alerte_secours_FR.m3u8
+#EXTINF:-1 tvg-logo="https://static-cdn.tv.sfr.net/data/img/apps/edito/attachment/animation/tile/logoschaines169rmcstorycouleurs.png" tvg-country="France" group-title="Docs & Replay",RMC Story
+https://d15aro46bnpfm8.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-fqkqiax1078up/RMC_Story_FR.m3u8
+#EXTINF:-1 tvg-logo="https://static-cdn.tv.sfr.net/data/img/apps/edito/attachment/animation/tile/imgrectangle1920RMCJDCVmin.jpg" tvg-country="France" group-title="Docs & Replay",RMC J'irai dormir chez vous
+https://dltlq2xit8olv.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-htbn65lnpv00c/Jirai_dormir_chez_vous_FR.m3u8
+#EXTINF:-1 tvg-logo="https://static-cdn.tv.sfr.net/data/img/apps/edito/attachment/animation/tile/imgrectangle10920BFMGrandsreportages.jpg" tvg-country="France" group-title="Docs & Replay",BFM Grands Reportages
+https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_GRANDSREPORTAGES/index.m3u8
+#EXTINF:-1 tvg-logo="https://tvradiozap.eu/tv/logos/missionintervention.jpg" tvg-country="France" group-title="Docs & Replay",Mission Intervention
+https://stream.ads.ottera.tv/playlist.m3u8?network_id=15226
+#EXTINF:-1 tvg-logo="https://tvpdotcomdynamiclogopeu.samsungcloud.tv/resize?url=https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FRBC3900003ZH_20260616T034218SQUARE.png&h=250" tvg-country="France" group-title="Docs & Replay",Bons plans & Arnaques
+https://d1mdvi698umja9.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-kuib43fy5umqi-ssai-prd/mgg.m3u8
+#EXTINF:-1  tvg-logo="https://images.pluto.tv/channels/67b4b4a21a5ca760802d25fd/colorLogoPNG_1747394750060.png" group-title="Docs & Replay",Adjugé vendu !
+https://jmp2.uk/plu-64bab8ba5dc1660008969b5a.m3u8
+#EXTINF:-1 tvg-logo="https://worldscreen.com/wp-content/uploads/2024/10/TV5MondeVoyage-Logo-1024.jpg" tvg-country="France" group-title="Docs & Replay",TV5Monde+ Voyage
+https://d1qvkge2x4ev90.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-8q6p9i1t9dw2k/tvfvo.m3u8
+#EXTINF:-1 tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR1300003HM_20250811T172926SQUARE.png" tvg-country="France" group-title="Docs & Replay",TV5Monde+ Chefs
+https://stream.ads.ottera.tv/playlist.m3u8?network_id=16223
+#EXTINF:-1 channel-id="FRBD11000038N" tvg-id="FRBD11000038N" tvg-chno="4419" tvg-name="L'effet papillon" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FRBD11000038N_20250211T013831SQUARE.png" group-title="Docs & Replay",L'effet papillon
+https://doubo-proxy.noshotbin.workers.dev/?url=https%3A%2F%2Famg02162-newenconnect-amg02162c1-samsung-fr-579.playouts.now.amagi.tv%2Fts-us-w2-n2%2Fplaylist%2Famg02162-newenconnect-leffetpapillon-samsungfr%2Fcb493e4f7b746f8792993f6cd3f740a0d10c63815412994830e00dcb2990005c9bbce1db8a12b13c03d85cce1f6e7d505d79cb12ce1b5899d87ea3417c7a136d8ae9f23b85cc755ce0a3566e35b679194ffd0805c85e2b46f4c556488934be7c4534ed0a65597bcd9e01ef290f909f0b8e7d378bb3dd7f396d390ec90c1fbcbf5ba0f8ff5e43c819f5e60349902d5be79c42d7d40eaf89dc5c9846d722f109c894f7d8ce1183d0907ef854e66d4408742dcc852b96ca58ef8dca3347f61c29420d1bf2a0aced5a2e8f49442e9595a0a451dc2cfdbd17a84e10a65ad825ea318e78e408b7f171a4a2b6de4b4f4bcaae377a0690d59faed418129448e6f895b71f7d9de55a7957d952d623263de291a17e9fe225a6890da4994c0062b0fb2c9a99a1cdecbf9d5a9d57a9ad95c86731240405069513a69369a941b71eb3fe200878501ed5f032c582ca10346c5bf4ed34bf082f98e9aca6eb210bfe7d29658218b1daaef1ae4e0e49d66f94af32659d230ec50629fa4c30933084d24edb86ab2882a6d7a4aa6cf07dfbbd4af3fb07bb643f5878d3b84c0d002479a16da3f694394367c4aa52d2f4ccfbf8cf6db4af7235022b1e510dc4c1ef79988fc72627b1a0393b4d7b0a1e9a08d7268a4e194066fe17dda8066396460f19a6f66f130a37d6ffb88fd1829104ad298786bd183f2b55668a36070d67c7f9d80aaa7618283a15ab27506e914b1a4ee39ecca5be856dc5932dea1b6a066cc8f558105c003d3344cbde38976de3951cab9285099fb8c34113c519a7065fcf858e22a8a3d1891f7de5c03d2e6e99d728d2606d9647a64ca6e63089e01b5666732a21ef8757ed50aad09cd359f301a44c1171f977bd8899ddf36251e2d1077304005b137045656e6b9cdfc66f1474fcb644b70fb10b3466cbbf8b59bf43bf2474795e39a47fe9201b0b8c36%2F127%2F1920x1080_5129264%2Findex.m3u8
+#EXTINF:-1 channel-id="FR3900003Y7" tvg-id="FR3900003Y7" tvg-chno="4364" tvg-name="La Vie" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR3900003Y7_20260818T050826SQUARE.png" group-title="Docs & Replay",La Vie
+https://doubo-proxy.noshotbin.workers.dev/?url=https%3A%2F%2Fpb-y25sd4ynarggo.akamaized.net%2Fv1%2Fmanifest%2F3722c60a815c199d9c0ef36c5b73da68a62b09d1%2Fpb-y25sd4ynarggo%2F0882d351-2705-4cba-a2ef-2470b902f700%2F3.m3u8
+#EXTINF:-1 channel-id="FR1400005J7" tvg-id="FR1400005J7" tvg-chno="4422" tvg-name="Adrenaline Spica Life" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR1400005J7_20260929T041423SQUARE.png" group-title="Docs & Replay",Adrenaline Spica Life
+https://doubo-proxy.noshotbin.workers.dev/?url=https%3A%2F%2Fdxdyixudbt2pq.cloudfront.net%2Fv1%2Fmanifest%2F3722c60a815c199d9c0ef36c5b73da68a62b09d1%2Fpb-nwh187tu9f83i%2Fbf890dcb-ff2f-4bb9-a377-e852a7517511%2F0.m3u8
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Futura-logo.jpg/330px-Futura-logo.jpg" tvg-country="France" group-title="Docs & Replay",Futura 1
+https://stream.ads.ottera.tv/playlist.m3u8?network_id=10243
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Futura-logo.jpg/330px-Futura-logo.jpg" tvg-country="France" group-title="Docs & Replay",Futura 2
+https://stream.ads.ottera.tv/playlist.m3u8?network_id=5979
+#EXTINF:-1 tvg-logo="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Science_et_Vie.jpg/330px-Science_et_Vie.jpg" tvg-country="France" group-title="Docs & Replay",Science & Vie 1
+https://stream.ads.ottera.tv/playlist.m3u8?network_id=14172
+#EXTINF:-1 tvg-logo="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Science_et_Vie.jpg/330px-Science_et_Vie.jpg" tvg-country="France" group-title="Docs & Replay",Science & Vie 2
+https://stream.ads.ottera.tv/playlist.m3u8?network_id=10058
+#EXTINF:-1 tvg-logo="https://carolinepochon.com/wp-content/uploads/2021/01/53415038_2053883741393312_4356529020758654976_o.png" tvg-country="France" group-title="Docs & Replay",Arte Invitation au Voyage
+https://d3223vg0o80ccf.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-xn2vfltkhli08/Invitationauvoyage_FR.m3u8
+#EXTINF:-1 tvg-logo="https://lookaa.net/live/tv/capterre.jpeg" tvg-country="France" group-title="Docs & Replay",Cap Terre
+https://amg01821-lovetvchannels-lovetheplanetfrsamsung-samsungfr-hfam1.amagi.tv/playlist/amg01821-lovetvchannels-lovetheplanetfrsamsung-samsungfr/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://images.samsung.com/is/image/samsung/assets/fr/smart-tv/samsung-tv-plus/all-channels/Destination_Nature_1000x1000_Circle_300_DPI-20220915-141455.png?$330_186_PNG$" tvg-country="France" group-title="Docs & Replay",Destination Nature
+https://d2cl8wi5f8zf1j.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-0ay35jkybhd8m/DestinationNature_FR.m3u8
+#EXTINF:-1 tvg-logo="https://images.samsung.com/is/image/samsung/assets/be_fr/smart-tv/samsung-tv-plus/all-channels/NatureTime_circle_1000x1000.png?$330_186_PNG$" tvg-country="France" group-title="Docs & Replay",Nature time
+https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00090-blueantmedia-naturetime-samsungfr/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR3200001NQ_20241015T040214SQUARE.png" tvg-country="Royaume-Uni" group-title="Docs & Replay",BBC Earth (GB)
+https://doubo-proxy.noshotbin.workers.dev/?url=https%3A%2F%2Famg00793-amg00793c22-samsung-fr-4776.playouts.now.amagi.tv%2Fts-eu-w1-n2%2Fplaylist%2Famg00793-bbcstudios-bbcearthfrance-samsungfr%2Fcb493e4f7b746f8792993f6cd3f740a0d10c63815412994830e00dcb2990005c9bbce1db8a12b13c03d85cce1f6e7d505d79cb12ce1b5899d87ea3417c7a136d8ae9f23b85cc755ce0a3566e35b679194ffd0805c85e2b46f4c556488934be7c4534ed0a65597bcd9e01ef290f909f0b8e7d378bb3dd7f396d390ec90c1fbcbf5ba0f8ff5e43c819f5e60349902d5be79c42d7d40eaf83dd0acb128574a709c897a2dace1183d0907ef85fb365445c272bc9d12e959008e78ecf334af61629420d1be2aa978c2656e05c736fd1dbd6e51d9574cf8d36cf6439af72f525ef2bbe4a982e82d5619099a685022b57a5c0482f26b0f59f8ef43832b46889cc83b1685da9c62b5c68e44cf10c3662ec97a71580d05b97a633baba68103db2fd2ff18693b3df8fa36bb100d79d8af250434a704a168562b18e7fd227da0ac5a4783a686e7b9eae67eda8fe436a1225ef815ac75d18b6cb9b82ad6d51ab3029658218b1daaef1ae4e0e49d66f94af32659d230ec50629fa4c30933084d24edb86ab2882a6d7a4aa6cf07dfbbd4af3fb07bb643f5878d3b84c0d002479a16da3f694394367c4aa52d2f4ccfbf8cf6db4af7235022b1e510dc4c1ef79988fc72627b1a0393b4d7b0a1e9a08d7268a4e194066fe17dda8066396460f19a6f66f130a37d6ffb88fd1829104ad298786bd183f2b55668a36070d67c7f9d80aaa7618283a15ab27506e914b1a4ee39ecca5be856dc5932dea1b6a066cc8f558105c003d3344cbde38976de3951cab9285099fb8c34113c519a7065fcf858e22a8a3d1891f7de5c03d2e6e99d728d2606d9647a64ca6e63089e01b5666732a21ef8757ed50aad09cd359f301a44c1171f977bd8899ddf36251e2d1077304005b137045656e6b9cdfc66f1474fcb645b00f068aa014a4ec55564783cd4cc0dec8da7503aa81f0b48b%2F62%2F1920x1080_6046040%2Findex.m3u8
+#EXTINF:-1 tvg-logo="https://www.terramater.at/wp-content/uploads/2024/11/Terra-Mater-Wild.jpg" tvg-country="France" group-title="Docs & Replay",Terra Mater Wild
+https://44cd3c95.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWZyX1RlcnJhTWF0ZXJXSUxERlJfSExT/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://static.wikia.nocookie.net/logopedia/images/e/ea/Logo_the_explorer_bleu.svg/revision/latest" tvg-country="France" group-title="Docs & Replay",The Explorers
+https://streams2.sofast.tv/ptnr-whaletv/title-THE_EXPLORERS_FRE_WHALETV/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/162b99f9-461b-4657-b6da-8674273e29d6/manifest.m3u8
+#EXTINF:-1 tvg-logo="https://images.pluto.tv/channels/60925a44f0350600075a1fdc/colorLogoPNG.png" group-title="Docs & Replay",Pluto TV Animaux
+https://jmp2.uk/plu-60925a44f0350600075a1fdc.m3u8
+#EXTINF:-1 tvg-logo="https://images.pluto.tv/channels/611e7811eb9daf000764cbfd/colorLogoPNG.png" group-title="Docs & Replay",Pluto TV Aventure
+https://jmp2.uk/plu-611e7811eb9daf000764cbfd.m3u8
+#EXTINF:-1 tvg-logo="https://images.pluto.tv/channels/611e771e2f5f180007002224/colorLogoPNG.png" group-title="Docs & Replay",Pluto TV Histoire (720p)
+https://jmp2.uk/plu-611e771e2f5f180007002224.m3u8
+#EXTINF:-1 tvg-logo="https://images.pluto.tv/channels/680291e38e1ff89c2427aefd/featuredImage_1749650211199.jpg?auto=&ixlib=react-9.1.5&w=448&h=248&dpr=2&q=20" tvg-country="France" group-title="Docs & Replay",Voyages et Saveurs
+https://jmp2.uk/plu-680291e38e1ff89c2427aefd.m3u8
+#EXTINF:-1 tvg-logo="https://tvradiozap.eu/tv/logos/voyages+.png" tvg-country="France" group-title="Docs & Replay",Voyages+
+https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/ff8d1526-e572-4bb5-8c93-560eb80115bf/manifest.m3u8
+
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/4/4f/Txphd_logo_2015.png" tvg-country="France" group-title="Docs & Replay",Travelxp
+https://travelxp-travelxp-4-fr.rakuten.wurl.tv/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://images-1.rakuten.tv/storage/global-live-channel/translation/artwork/bf4a91c7-9a64-4071-af09-fa4646c4005d-width200-quality90.jpeg" tvg-country="France" group-title="Docs & Replay",Les secrets de nos régions
+https://amg02393-awpg-amg02393c6-rakuten-uk-2460.playouts.now.amagi.tv/playlist/amg02393-awpg-lessecretsdenosregions-rakutenuk/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/fr/8/8b/La_maison_France_5_2010_logo.png" tvg-country="France" group-title="Docs & Replay",LMF5 La Maison France 5
+https://d6n7ne3hzi1p.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-ijlr3nmzh7cue/LaMaisonFrance5_FR.m3u8
+#EXTINF:-1 tvg-logo="https://tvdecouverte.ch/wp-content/uploads/2022/11/Couleur_2_TVDecouverte-1024x184.png" tvg-country="Suisse" group-title="Docs & Replay",TVD (CH)
+https://tvdecouverte.vedge.infomaniak.com/livecast/ik:tvdecouverte/manifest.m3u8
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/fr/thumb/8/83/Tech_%26_Co.svg/500px-Tech_%26_Co.svg.png" tvg-country="France" group-title="Docs & Replay",Tech&Co
+https://live-cdn-technco-lg-main-euw1.bfmb.bct.nextradiotv.com/master.m3u8
+#EXTINF:-1 tvg-logo="https://i.imgur.com/MDHN2Vc.png" group-title="Docs & Replay",Y'a Que La Vérité Qui Compte La Chaîne (1080p)
+https://rakutenaa-fastmedia-yaquelaverite-rakuten-81p2x.amagi.tv/playlist/rakutenAA-fastmedia-yaquelaverite-rakuten/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://images-2.rakuten.tv/storage/global-live-channel/translation/artwork/3b014c48-5490-4318-8b8e-7dc4e4861ef3/variants/49f6b89bd291722c227e312eaa7d04e4380b4c0b7611bf68a82c328d2c00fcb9-width308-quality90.webp" tvg-country="France" group-title="Docs & Replay",Mayday Catastrophes Aériennes
+https://amg01821-amg01821c40-rakuten-fr-10668.playouts.now.amagi.tv/ts-eu-w1-n2/playlist/amg01821-lovetvfast-maydaycatastropheaeriennefr-rakutenfr/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://images.plex.tv/photo?size=small-120&scale=2&url=https://provider-static.plex.tv/epg/cms/production/12ed6042-d759-427f-8856-c4a8d1d56cb4/Echos_whiteRDX.png" tvg-country="France" group-title="Docs & Replay",Echos du monde
+https://d1bl6tskrpq9ze.cloudfront.net/hls/master.m3u8?ads.xumo_channelId=99994449
+#EXTINF:-1 tvg-logo="https://i.imgur.com/8Zx6dA7.png" group-title="Docs & Replay",Dossiers FBI
+https://jmp2.uk/plu-5f8edad922b10b000753bc37.m3u8
+#EXTINF:-1 tvg-logo="https://images.pluto.tv/channels/6683cd2fca74680008772545/colorLogoPNG_1747399523793.png" group-title="Docs & Replay",Investigation by Pluto TV
+https://jmp2.uk/plu-6683cd2fca74680008772545.m3u8
+#EXTINF:-1 tvg-logo="https://img1.oqee.net/channel_pictures/3738/w300" tvg-country="France" group-title="Docs & Replay",Crime Enquêtes & Faits divers
+https://stream-us-east-1.getpublica.com/playlist.m3u8?network_id=15081
+#EXTINF:-1 tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FRBD39000064E_20251118T015629SQUARE.png" tvg-country="France" group-title="Docs & Replay",100% Docs Crime
+https://amg02162-newenconnect-amg02162c2-samsung-fr-1077.playouts.now.amagi.tv/playlist/amg02162-newenconnect-100pour100docs-samsungfr/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://i.ytimg.com/vi/vtrC6nCoyDw/hq720.jpg" group-title="Docs & Replay",Enquêtes Criminelles (720p)
+https://jmp2.uk/plu-66f55d0b5e4a6e0008c2b920.m3u8
+#EXTINF:-1 tvg-logo="https://images-0.rakuten.tv/storage/global-live-channel/translation/artwork/3098ea90-a872-4b58-b680-f25cb90b370c-width200-quality90.jpeg" tvg-country="France" group-title="Docs & Replay",Enquêtes de Choc
+https://amg01796-fastmediabackbo-enquetes-de-choc-plex-rasaw.amagi.tv/playlist/amg01796-fastmediabackbo-enquetes-de-choc-plex/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR15000010E_20260528T055328SQUARE.png" tvg-country="France" group-title="Docs & Replay",Docs & Enquêtes Society+
+https://d1nvn92ps192dc.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-xeveldck6gfqd/v1/channel/ch-3-docs-enqu-tes-by-society/hls.m3u8?ads.ads_cdn=cf&ads.app_domain=%7BAPP_DOMAIN%7D&ads.app_name=%7BAPP_NAME%7D&ads.cdn=cf&ads.consent=%7BTC_STRING%7D&ads.device_did=%7BPSID%7D&ads.device_dnt=%7BTARGETOPT%7D&ads.service_id=FR15000010E&ads.ssai_vendor=SSSLIVE&pb_type=pb-xeveldck6gfqd_cloudfront
+#EXTINF:-1 tvg-logo="https://provider-static.plex.tv/epg/cms/production/84791923-c240-4b13-99c5-cafab9931e33/HOMICIDE_ARTWORK_VERTICAL__-_richard_maroko.jpg" tvg-country="France" group-title="Docs & Replay",Homicide
+https://amg01796-fastmediabackbo-homicide-plex-xlwam.amagi.tv/playlist/amg01796-fastmediabackbo-homicide-plex/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://image.xumo.com/v1/channels/channel/99994448/600x200.png?type=white_cropped" tvg-country="France" group-title="Docs & Replay",Crime Scene
+https://d1bl6tskrpq9ze.cloudfront.net/hls/master.m3u8?ads.xumo_channelId=99994448
+#EXTINF:-1 tvg-logo="https://images.plex.tv/photo?size=small-60&scale=2&url=https://provider-static.plex.tv/epg/cms/production/82ee42cc-ff1b-4faa-97df-d99ff9b9b7e2/INTOCRIMELRED_WHITE_TEXTRDX.png" tvg-country="France" group-title="Docs & Replay",Into Crime
+https://d1hyfk3twnpijh.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-avx3hcmvfvp8q/index.m3u8
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/fr/d/d1/Faites_entrer_l%27accus%C3%A9_-_logo_2.png" id=" group-title="Docs & Replay"Faites entrer l'accusé
+https://jmp2.uk/plu-662a622b5e2370000800f392.m3u8
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/9/93/Zone_interdite_2014.jpg" group-title="Docs & Replay",Zone Interdite
+https://jmp2.uk/plu-66f55cf2483d460008f68746.m3u8
+#EXTINF:-1 tvg-logo="https://images.squarespace-cdn.com/content/v1/553f926ce4b0a46bddb4baf6/1561374992682-AQP12A8997URCIOMDY5I/ARTE-seul-2.png" tvg-country="France" group-title="Docs & Replay",Arte
+https://tvradiozap.eu/tools/m3u-m3u8.php/para/arte.m3u8
+#EXTINF:-1 tvg-logo="https://fr.webedia-group.com/wp-content/uploads/sites/6/2022/04/5396-epicurieux-orig-5.png" tvg-country="France" group-title="Docs & Replay",Epicurieux
+https://d1dzvywp5tcxbn.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-ryq1as86j3gxc/epic.m3u8
+#EXTINF:-1 tvg-logo="https://images-0.rakuten.tv/storage/global-live-channel/translation/artwork/494bf8eb-ab6c-40ba-884a-3625c9181e1d-width200-quality90.jpeg" tvg-country="France" group-title="Docs & Replay",Mr. Bean
+https://amg00627-amg00627c40-rakuten-uk-5725.playouts.now.amagi.tv/ts-eu-w1-n2/playlist/amg00627-banijayfast-mrbeanpopupcc-rakutenuk/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Just_For_Laughs_Gags.png/330px-Just_For_Laughs_Gags.png" group-title="Docs & Replay",Juste pour Rire GAGS (720p)
+https://jmp2.uk/plu-60afa1508284e60007163c08.m3u8
