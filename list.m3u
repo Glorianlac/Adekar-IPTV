@@ -279,6 +279,10 @@ http://41.205.93.154/LA-UNE/index.m3u8
 https://amg00627-amg00627c40-rakuten-uk-5725.playouts.now.amagi.tv/ts-eu-w1-n2/playlist/amg00627-banijayfast-mrbeanpopupcc-rakutenuk/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Just_For_Laughs_Gags.png/330px-Just_For_Laughs_Gags.png" group-title="Cinéma & +",Juste pour Rire GAGS (720p)
 https://jmp2.uk/plu-60afa1508284e60007163c08.m3u8
+#EXTINF:-1 tvg-logo="" tvg-id="" group-title="Cinéma & +",Série H
+#EXTVLCOPT:http-referrer=https://www.stream4free.tv/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
+https://iptv-resolver.cyberasuskarim.workers.dev/stream/h-integrale.m3u8
 ###################################################################################PLUTO TV#############################################################################################
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/GhwyNSZX/PLUTO-TV.jpg" id="Cine666byPlutoTV.de@FR" group-title="Pluto TV",Ciné 666 by Pluto TV
 https://jmp2.uk/plu-6823648580b2665220d9e69a.m3u8
