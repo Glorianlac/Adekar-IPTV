@@ -1,16 +1,16 @@
 #EXTM3U url-tvg="https://github.com/matthuisman/i.mjh.nz/raw/master/SamsungTVPlus/fr.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_FR1.xml.gz,https://epg.pw/xmltv/epg_FR.xml.gz,https://epg.pw/xmltv/epg_AR.xml.gz"
 #######################################################################################Docs & Replay#######################################################################################################
-#EXTINF:-1 tvg-id="PlanetePlus.fr@SD" group-title="Docs & Replay",Planete+ (1080p)
+#EXTINF:-1 tvg-logo="https://i.imgur.com/RMbMGMg.png" tvg-id="PlanetePlus.fr@SD" group-title="Docs & Replay",Planete+ (1080p)
 https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=http%3A%2F%2Fedge02.cdn.omxx.net%2Flive%2Ffr%2Ffr%2Funit%2Fplanete%2Ftracks-v1a1%2Fplaylist.m3u8
-#EXTINF:-1 tvg-id="PlanetePlusAventure.fr@SD" group-title="Docs & Replay",Planete+ Aventure (1080p)
+#EXTINF:-1 tvg-logo="https://i.imgur.com/h09sbN0.png" tvg-id="PlanetePlusAventure.fr@SD" group-title="Docs & Replay",Planete+ Aventure (1080p)
 https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=http%3A%2F%2Fedge02.cdn.omxx.net%2Flive%2Ffr%2Ffr%2Funit%2Fplanete_a_e_hd%2Ftracks-v1a1%2Fmono.ts.m3u8
-#EXTINF:-1 tvg-id="PlanetePlusCrime.fr@SD" group-title="Docs & Replay",Planete+ Crime (1080p)
+#EXTINF:-1 tvg-logo="https://i.imgur.com/xGGBbun.png" tvg-id="PlanetePlusCrime.fr@SD" group-title="Docs & Replay",Planete+ Crime (1080p)
 https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=http%3A%2F%2Fedge02.cdn.omxx.net%2Flive%2Ffr%2Ffr%2Funit%2Fplan_te_crime%2Ftracks-v1a1%2Fplaylist.m3u8
 #EXTINF:-1 tvg-id="FR2400001TP" tvg-name="BBC Top Gear France" tvg-language="fr" tvg-country="FR" tvg-logo="https://logos-world.net/wp-content/uploads/2023/04/Top-Gear-Logo-2002.png" group-title="Docs & Replay",BBC Top Gear France (1080p)
 https://amg00793-amg00793c45-rakuten-fr-5539.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR3900002FW_20260310T031715SQUARE.png" tvg-country="France" group-title="Docs & Replay",Au coeur du danger
 https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=https%3A%2F%2Fpb-k9hvrf5sk66ra.akamaized.net%2Fv1%2Fmanifest%2F3722c60a815c199d9c0ef36c5b73da68a62b09d1%2Fpb-k9hvrf5sk66ra%2F011b671b-49a5-4766-9301-4e480f33a88f%2F3.m3u8
-#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/f/f4/National_Geographic_Logo_2016.png" tvg-id="" group-title="Docs & Replay",NATIONAL GEOGRAPHIC
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Natgeologo.svg/960px-Natgeologo.svg.png" tvg-id="" group-title="Docs & Replay",NATIONAL GEOGRAPHIC
 #EXTVLCOPT:http-referrer=https://www.stream4free.tv/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
 https://iptv-resolver.cyberasuskarim.workers.dev/stream/national-geographic.m3u8
@@ -44,19 +44,19 @@ https://iptv-resolver.cyberasuskarim.workers.dev/master?url=https%3A%2F%2Fdltlq2
 https://iptv-resolver.cyberasuskarim.workers.dev/master?url=https%3A%2F%2Fncdn-live-bfm.pfd.sfr.net%2Fshls%2FLIVE%24BFM_GRANDSREPORTAGES%2Findex.m3u8
 #EXTINF:-1 tvg-logo="https://tvradiozap.eu/tv/logos/missionintervention.jpg" tvg-country="France" group-title="Docs & Replay",Mission Intervention
 https://stream.ads.ottera.tv/playlist.m3u8?network_id=15226
-#EXTINF:-1 tvg-id="Animaux.fr@SD" group-title="Docs & Replay" tvg-logo="https://i.postimg.cc/MHGPwB8v/4deb2a7c-f6c9-41e8-8508-4a832ac41a0a.png",Animaux (720p)
+#EXTINF:-1 tvg-id="Animaux.fr@SD" group-title="Docs & Replay" tvg-logo="https://i.imgur.com/FM9FVAG.png",Animaux (720p)
 https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=https%3A%2F%2Fn-2-1.eu.cdn-redge.media%2Flivehls%2Foeu%2Fmt%2Flive%2Fanimaux%2Flive.livx%2Fplaylist.m3u8%3Fbitrate%3D1192000%26audioId%3D1%26videoId%3D12
-#EXTINF:-1 tvg-id="ChassePeche.fr@SD" group-title="Docs & Replay" tvg-logo="https://i.postimg.cc/MHGPwB8v/4deb2a7c-f6c9-41e8-8508-4a832ac41a0a.png",Chasse & Peche (540p)
+#EXTINF:-1 tvg-id="ChassePeche.fr@SD" group-title="Docs & Replay" tvg-logo="https://i.imgur.com/ZIS2ZQ1.png",Chasse & Peche (540p)
 https://iptv-resolver.cyberasuskarim.workers.dev/proxy?url=https%3A%2F%2Fn-2-1.eu.cdn-redge.media%2Flivehls%2Foeu%2Fmt%2Flive%2Fchasse_et_peche%2Flive.livx%2Fplaylist.m3u8
-#EXTINF:-1 tvg-id="UshuaiaTV.fr@SD" group-title="Docs & Replay" tvg-logo="https://i.postimg.cc/MHGPwB8v/4deb2a7c-f6c9-41e8-8508-4a832ac41a0a.png",Ushuaia TV (720p)
+#EXTINF:-1 tvg-id="UshuaiaTV.fr@SD" group-title="Docs & Replay" tvg-logo="https://i.imgur.com/WjjlqbP.png",Ushuaia TV (720p)
 https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=https%3A%2F%2Fn-2-1.eu.cdn-redge.media%2Flivehls%2Foeu%2Fmt%2Flive%2Fushuaia%2Flive.livx%2Fplaylist.m3u8%3Fbitrate%3D5192000%26audioId%3D1%26videoId%3D4
-#EXTINF:-1 tvg-id="CrimeDistrict.fr@SD" group-title="Docs & Replay" tvg-logo="https://i.postimg.cc/MHGPwB8v/4deb2a7c-f6c9-41e8-8508-4a832ac41a0a.png",Crime District (540p)
+#EXTINF:-1 tvg-id="CrimeDistrict.fr@SD" group-title="Docs & Replay" tvg-logo="https://i.imgur.com/WQJ6Lbk.png",Crime District (540p)
 https://iptv-resolver.cyberasuskarim.workers.dev/proxy?url=https%3A%2F%2Fn-5-1.eu.cdn-redge.media%2Flivehls%2Foeu%2Fmt%2Flive%2Fcrime_district%2Flive.livx%2Fplaylist.m3u8
-#EXTINF:-1 tvg-id="ScienceVieTV.fr@SD" group-title="Docs & Replay" tvg-logo="https://i.postimg.cc/MHGPwB8v/4deb2a7c-f6c9-41e8-8508-4a832ac41a0a.png",Science & Vie TV (720p)
+#EXTINF:-1 tvg-id="ScienceVieTV.fr@SD" group-title="Docs & Replay" tvg-logo="https://i.imgur.com/9ELsSMI.png",Science & Vie TV (720p)
 https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=https%3A%2F%2Fn-5-1.eu.cdn-redge.media%2Flivehls%2Foeu%2Fmt%2Flive%2Fscience_et_vie%2Flive.livx%2Fplaylist.m3u8%3Fbitrate%3D1192000%26audioId%3D1%26videoId%3D12
-#EXTINF:-1 tvg-id="HistoireTV.fr@SD" group-title="Docs & Replay" tvg-logo="https://i.postimg.cc/MHGPwB8v/4deb2a7c-f6c9-41e8-8508-4a832ac41a0a.png",Histoire TV (720p)
+#EXTINF:-1 tvg-id="HistoireTV.fr@SD" group-title="Docs & Replay" tvg-logo="https://i.imgur.com/hxuJXll.png",Histoire TV (720p)
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/histoire/live.livx/playlist.m3u8
-#EXTINF:-1 tvg-id="ToutelHistoire.fr@SD" group-title="Docs & Replay" tvg-logo="https://i.postimg.cc/MHGPwB8v/4deb2a7c-f6c9-41e8-8508-4a832ac41a0a.png",Toute l'Histoire (720p)
+#EXTINF:-1 tvg-id="ToutelHistoire.fr@SD" group-title="Docs & Replay" tvg-logo="https://i.imgur.com/xRfyQYn.png",Toute l'Histoire (720p)
 https://r.eu.cdn-redge.media/livehls/oeu/mt/live/toute_lhistoire/live.livx/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://tvpdotcomdynamiclogopeu.samsungcloud.tv/resize?url=https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FRBC3900003ZH_20260616T034218SQUARE.png&h=250" tvg-country="France" group-title="Docs & Replay",Bons plans & Arnaques
 https://d1mdvi698umja9.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-kuib43fy5umqi-ssai-prd/mgg.m3u8
