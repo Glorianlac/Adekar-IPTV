@@ -14,15 +14,15 @@ https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=https%3A%2F%2Fpb-k9hv
 #EXTVLCOPT:http-referrer=https://www.stream4free.tv/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
 https://iptv-resolver.cyberasuskarim.workers.dev/stream/national-geographic.m3u8
-#EXTINF:-1 tvg-logo="" tvg-id="" group-title="Docs & Replay",L' Univers et ses Mystères
+#EXTINF:-1 tvg-logo="" tvg-id="https://i.postimg.cc/4d38RZfw/Univers-et-ses-Mysteres-VEVENT.png" group-title="Docs & Replay",L' Univers et ses Mystères
 #EXTVLCOPT:http-referrer=https://www.stream4free.tv/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
 https://iptv-resolver.cyberasuskarim.workers.dev/stream/l-univers-et-ses-mysteres.m3u8
-#EXTINF:-1 tvg-logo="" tvg-id="" group-title="Docs & Replay",La chaine Nature
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/sX8bn1Yc/Embleme-Nature-Montagnes-et-Faune-sauvage.png" tvg-id="" group-title="Docs & Replay",La chaine Nature
 #EXTVLCOPT:http-referrer=https://www.stream4free.tv/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
 https://iptv-resolver.cyberasuskarim.workers.dev/stream/nature-hd.m3u8
-#EXTINF:-1 tvg-logo="https://i.postimg.cc/GhwyNSZX/PLUTO-TV.jpg" id="PlutoTVInside.de@FR" group-title="Docs & Replay",Pluto TV Inside
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/d17xTvzp/Logo-spatial-Pluto-TV-Inside.png" id="PlutoTVInside.de@FR" group-title="Docs & Replay",Pluto TV Inside
 https://jmp2.uk/plu-5f8ed3892ed7bb000741a1d2.m3u8
 #EXTINF:-1 tvg-logo="https://static-cdn.tv.sfr.net/data/img/apps/edito/attachment/animation/tile/imgrectangle1920RMCWowmin.jpg" tvg-country="France" group-title="Docs & Replay",RMC Wow
 https://iptv-resolver.cyberasuskarim.workers.dev/master?url=https%3A%2F%2Fd225rs9gbjxb5j.cloudfront.net%2Fv1%2Fmaster%2F3722c60a815c199d9c0ef36c5b73da68a62b09d1%2Fcc-bdlabwqcrqc2n%2FRMC_Wow_FR.m3u8
