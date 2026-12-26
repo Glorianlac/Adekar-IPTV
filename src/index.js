@@ -237,10 +237,11 @@ var src_default = {
 async function handlePlaylistOrSegment(origin, targetUrl, headersObj, rangeHeader = null) {
   const host = new URL(targetUrl).hostname;
   const isCdnManifest = /(?:akamaized\.net|cloudfront\.net|cdn-redge\.media)$/i.test(host);
-  const baseHeaders = isCdnManifest
-    ? { "User-Agent": (headersObj && headersObj["User-Agent"]) || USER_AGENT }
-    : headersObj;
-  const fetchHeaders = rangeHeader ? { ...baseHeaders, Range: rangeHeader } : baseHeaders;
+  if (isCdnManifest) {
+    return Response.redirect(targetUrl, 302);
+  }
+
+  const fetchHeaders = rangeHeader ? { ...headersObj, Range: rangeHeader } : headersObj;
 
   const res = await fetch(targetUrl, {
     headers: fetchHeaders,
