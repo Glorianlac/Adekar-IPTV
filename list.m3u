@@ -5,7 +5,7 @@ https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=http%3A%2F%2Fedge02.c
 #EXTINF:-1 tvg-id="PlanetePlusAventure.fr@SD" group-title="Docs & Replay",Planete+ Aventure (1080p)
 https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=http%3A%2F%2Fedge02.cdn.omxx.net%2Flive%2Ffr%2Ffr%2Funit%2Fplanete_a_e_hd%2Ftracks-v1a1%2Fmono.ts.m3u8
 #EXTINF:-1 tvg-id="PlanetePlusCrime.fr@SD" group-title="Docs & Replay",Planete+ Crime (1080p)
-https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=http%3A%2F%2Fedge02.cdn.omxx.net%2Flive%2Ffr%2Ffr%2Funit%2Fplan_te_crime%2Ftracks-v1a1%2Fmono.ts.m3u8
+https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=http%3A%2F%2Fedge02.cdn.omxx.net%2Flive%2Ffr%2Ffr%2Funit%2Fplan_te_crime%2Ftracks-v1a1%2Fplaylist.m3u8
 #EXTINF:-1 tvg-id="FR2400001TP" tvg-name="BBC Top Gear France" tvg-language="fr" tvg-country="FR" tvg-logo="https://logos-world.net/wp-content/uploads/2023/04/Top-Gear-Logo-2002.png" group-title="Docs & Replay",BBC Top Gear France (1080p)
 https://amg00793-amg00793c45-rakuten-fr-5539.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR3900002FW_20260310T031715SQUARE.png" tvg-country="France" group-title="Docs & Replay",Au coeur du danger
