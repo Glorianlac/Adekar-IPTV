@@ -1,4 +1,5 @@
 const BASE_URL = "https://www.stream4free.tv";
+const DOUBO_BASE_URL = "https://doubo.tv";
 const TVRADIOZAP_BASE_URL = "https://tvradiozap.eu";
 
 const UA =
@@ -66,6 +67,119 @@ function unwrapIfProxied(targetUrl) {
   return targetUrl;
 }
 
+// --- Fonctions du backup (stream4free / tvradiozap) ---
+function extractM3u8(html) {
+  const sourceMatch = html.match(/<source\b[^>]*\bsrc=["']([^"']+\.m3u8[^"']*)["']/i);
+  if (sourceMatch)
+    return sourceMatch[1].replace(/&amp;/g, "&").trim();
+
+  const rawMatch = html.match(/https?:\/\/[^\s"'<>]+\.m3u8[^\s"'<>]*/i);
+  if (rawMatch)
+    return rawMatch[0].replace(/\\\//g, "/").trim();
+
+  return null;
+}
+
+function extractIframeUrls(html, baseUrl) {
+  const urls = [];
+  const regex = /<iframe\b[^>]*\bsrc=["']([^"']+)["']/gi;
+  let match;
+
+  while ((match = regex.exec(html)) !== null) {
+    const raw = match[1].replace(/&amp;/g, "&").trim();
+    if (!raw || raw.startsWith("about:") || raw.includes("cdn-cgi")) continue;
+    try {
+      urls.push(new URL(raw, baseUrl).toString());
+    } catch {}
+  }
+
+  return [...new Set(urls)];
+}
+
+function toProxyUrl(origin, targetUrl, headersObj) {
+  const encoded = btoa(
+    unescape(encodeURIComponent(JSON.stringify({ u: targetUrl, h: headersObj })))
+  )
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_")
+    .replace(/=+$/, "");
+
+  return `${origin}/proxy?d=${encoded}`;
+}
+
+function fromProxyToken(token) {
+  const b64 = token.replace(/-/g, "+").replace(/_/g, "/");
+  const pad = b64.length % 4 ? "=".repeat(4 - (b64.length % 4)) : "";
+  return JSON.parse(decodeURIComponent(escape(atob(b64 + pad))));
+}
+
+async function handlePlaylistOrSegment(origin, targetUrl, headersObj) {
+  const res = await fetch(targetUrl, {
+    headers: headersObj,
+    redirect: "follow",
+  });
+
+  if (!res.ok) {
+    return new Response(`Upstream ${res.status}`, {
+      status: 502,
+      headers: CORS_HEADERS,
+    });
+  }
+
+  const contentType = res.headers.get("Content-Type") || "";
+  const isPlaylist =
+    /\.m3u8(?:$|[?#])/i.test(targetUrl) || /mpegurl/i.test(contentType);
+
+  if (!isPlaylist) {
+    return new Response(res.body, {
+      status: 200,
+      headers: {
+        "Content-Type": contentType || "application/octet-stream",
+        ...CORS_HEADERS,
+        "Cache-Control": "no-store",
+      },
+    });
+  }
+
+  const text = await res.text();
+  const base = new URL(res.url || targetUrl);
+
+  function rewriteUrl(rawUrl) {
+    try {
+      const absoluteUrl = new URL(rawUrl.trim(), base).toString();
+      return toProxyUrl(origin, absoluteUrl, headersObj);
+    } catch {
+      return rawUrl;
+    }
+  }
+
+  const rewritten = text
+    .replace(/^\uFEFF/, "")
+    .split(/\r?\n/)
+    .map((line) => {
+      const trimmed = line.trim();
+      if (!trimmed) return line;
+      if (trimmed.startsWith("#")) {
+        return line.replace(
+          /URI="([^"]+)"/g,
+          (_, uri) => `URI="${rewriteUrl(uri)}"`
+        );
+      }
+      return rewriteUrl(trimmed);
+    })
+    .join("\n");
+
+  return new Response(rewritten, {
+    status: 200,
+    headers: {
+      "Content-Type": "application/vnd.apple.mpegurl",
+      ...CORS_HEADERS,
+      "Cache-Control": "no-store",
+    },
+  });
+}
+
+// --- Nouvelles fonctions (/master ABR) ---
 function rewriteManifest(manifestText, manifestUrl, workerOrigin, useProxy = false) {
   const base = new URL(manifestUrl);
   const route = useProxy ? "/proxy" : "/doubo";
@@ -76,7 +190,6 @@ function rewriteManifest(manifestText, manifestUrl, workerOrigin, useProxy = fal
       const trimmed = line.trim();
       if (!trimmed) return line;
 
-      // Réécrit les URI internes dans les balises HLS (ex: EXT-X-MEDIA, EXT-X-MAP)
       if (trimmed.startsWith("#")) {
         return line.replace(/URI="([^"]+)"/g, (_, uri) => {
           try {
@@ -88,7 +201,6 @@ function rewriteManifest(manifestText, manifestUrl, workerOrigin, useProxy = fal
         });
       }
 
-      // Réécrit les lignes de variantes / segments
       try {
         const resolved = unwrapIfProxied(new URL(trimmed, base).toString());
         return `${workerOrigin}${route}?url=${encodeURIComponent(resolved)}`;
@@ -211,12 +323,24 @@ export default {
     const pathname = url.pathname;
     const rawTarget = url.searchParams.get("url");
 
+    // 1. Health check
     if (pathname === "/" || pathname === "/health") {
       return new Response(
         JSON.stringify({
           status: "ok",
-          routes: ["/master", "/doubo", "/tvradiozap", "/proxy"],
-          sources: { base: BASE_URL, tvradiozap: TVRADIOZAP_BASE_URL },
+          routes: [
+            "/master",
+            "/stream/:slug.m3u8",
+            "/doubo",
+            "/tvradiozap",
+            "/tvradiozap/:slug.m3u8",
+            "/proxy",
+          ],
+          sources: {
+            base: BASE_URL,
+            doubo: DOUBO_BASE_URL,
+            tvradiozap: TVRADIOZAP_BASE_URL,
+          },
         }),
         {
           status: 200,
@@ -228,6 +352,121 @@ export default {
       );
     }
 
+    // 2. Route stream4free restaurée
+    const streamMatch = pathname.match(/^\/stream\/([a-z0-9-]+)\.m3u8$/i);
+    if (streamMatch) {
+      const slug = streamMatch[1];
+      const pageRes = await fetch(`${BASE_URL}/${slug}`, {
+        headers: {
+          "User-Agent": UA,
+          Referer: `${BASE_URL}/`,
+          "Accept-Language": "fr-FR,fr;q=0.9,en-US;q=0.8",
+        },
+      });
+
+      if (!pageRes.ok) {
+        return new Response(`Page error ${pageRes.status}`, {
+          status: 502,
+          headers: CORS_HEADERS,
+        });
+      }
+
+      const html = await pageRes.text();
+      const m3u8Url = extractM3u8(html);
+
+      if (!m3u8Url) {
+        return new Response("Stream not found", {
+          status: 404,
+          headers: CORS_HEADERS,
+        });
+      }
+
+      const headersObj = {
+        "User-Agent": UA,
+        Referer: `${BASE_URL}/`,
+        Origin: BASE_URL,
+      };
+
+      return handlePlaylistOrSegment(url.origin, m3u8Url, headersObj);
+    }
+
+    // 3. Route tvradiozap/:slug.m3u8 restaurée
+    const zapMatch = pathname.match(/^\/tvradiozap\/([a-z0-9_/-]+)\.m3u8$/i);
+    if (zapMatch) {
+      const slug = zapMatch[1].replace(/^\/+/, "");
+      const candidateUrls = [
+        `${TVRADIOZAP_BASE_URL}/${slug}`,
+        `${TVRADIOZAP_BASE_URL}/${slug}.html`,
+        `${TVRADIOZAP_BASE_URL}/tv/${slug}.php`,
+      ];
+
+      let html = "";
+      let pageUrl = candidateUrls[0];
+      let foundPage = false;
+
+      for (const candidate of candidateUrls) {
+        const res = await fetch(candidate, {
+          headers: {
+            "User-Agent": UA,
+            Referer: `${TVRADIOZAP_BASE_URL}/`,
+            "Accept-Language": "fr-FR,fr;q=0.9,ar;q=0.8,en-US;q=0.7",
+          },
+        });
+        if (res.ok) {
+          html = await res.text();
+          pageUrl = candidate;
+          foundPage = true;
+          break;
+        }
+      }
+
+      if (!foundPage) {
+        return new Response("TVRadioZap page not found", {
+          status: 404,
+          headers: CORS_HEADERS,
+        });
+      }
+
+      let m3u8Url = extractM3u8(html);
+      let resolvedReferer = pageUrl;
+
+      if (!m3u8Url) {
+        const iframes = extractIframeUrls(html, pageUrl);
+        for (const iframeUrl of iframes) {
+          const iframeRes = await fetch(iframeUrl, {
+            headers: {
+              "User-Agent": UA,
+              Referer: pageUrl,
+              "Accept-Language": "fr-FR,fr;q=0.9,ar;q=0.8,en-US;q=0.7",
+            },
+          });
+          if (!iframeRes.ok) continue;
+          const iframeHtml = await iframeRes.text();
+          m3u8Url = extractM3u8(iframeHtml);
+          if (m3u8Url) {
+            resolvedReferer = iframeUrl;
+            break;
+          }
+        }
+      }
+
+      if (!m3u8Url) {
+        return new Response("Stream not found", {
+          status: 404,
+          headers: CORS_HEADERS,
+        });
+      }
+
+      const headersObj = {
+        "User-Agent": UA,
+        Referer: resolvedReferer,
+        Origin: new URL(resolvedReferer).origin,
+      };
+
+      return handlePlaylistOrSegment(url.origin, m3u8Url, headersObj);
+    }
+
+    // 4. Nouvelle route /master (ABR)
     if (pathname === "/master") {
       if (!rawTarget) {
         return new Response("Missing url parameter", {
@@ -239,6 +478,7 @@ export default {
       return handleMaster(request, rawTarget, useProxy);
     }
 
+    // 5. Routes /doubo et /tvradiozap (302 pour /master)
     if (pathname === "/doubo" || pathname === "/tvradiozap") {
       if (!rawTarget) {
         return new Response("Missing url parameter", {
@@ -249,14 +489,29 @@ export default {
       return redirect302(unwrapIfProxied(safeDecode(rawTarget)));
     }
 
+    // 6. Route /proxy hybride (?d=... pour stream4free/tvradiozap, ?url=... pour /master)
     if (pathname === "/proxy") {
-      if (!rawTarget) {
-        return new Response("Missing url parameter", {
-          status: 400,
-          headers: CORS_HEADERS,
-        });
+      const token = url.searchParams.get("d");
+      if (token) {
+        try {
+          const { u, h } = fromProxyToken(token);
+          return handlePlaylistOrSegment(url.origin, u, h);
+        } catch {
+          return new Response("Invalid token", {
+            status: 400,
+            headers: CORS_HEADERS,
+          });
+        }
       }
-      return handleProxy(rawTarget);
+
+      if (rawTarget) {
+        return handleProxy(rawTarget);
+      }
+
+      return new Response("Missing token or url parameter", {
+        status: 400,
+        headers: CORS_HEADERS,
+      });
     }
 
     return new Response("Not found", { status: 404, headers: CORS_HEADERS });
