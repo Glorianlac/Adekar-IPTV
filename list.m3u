@@ -1,7 +1,7 @@
 #EXTM3U url-tvg="https://github.com/matthuisman/i.mjh.nz/raw/master/SamsungTVPlus/fr.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_FR1.xml.gz,https://epg.pw/xmltv/epg_FR.xml.gz,https://epg.pw/xmltv/epg_AR.xml.gz"
 #######################################################################################Docs & Replay#######################################################################################################
 #EXTINF:-1 tvg-id="PlanetePlus.fr@SD" group-title="Docs & Replay",Planete+ (1080p)
-https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=http%3A%2F%2Fedge02.cdn.omxx.net%2Flive%2Ffr%2Ffr%2Funit%2Fplanete%2Ftracks-v1a1%2Fmono.ts.m3u8
+https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=http%3A%2F%2Fedge02.cdn.omxx.net%2Flive%2Ffr%2Ffr%2Funit%2Fplanete%2Ftracks-v1a1%2Fplaylist.m3u8
 #EXTINF:-1 tvg-id="PlanetePlusAventure.fr@SD" group-title="Docs & Replay",Planete+ Aventure (1080p)
 https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=http%3A%2F%2Fedge02.cdn.omxx.net%2Flive%2Ffr%2Ffr%2Funit%2Fplanete_a_e_hd%2Ftracks-v1a1%2Fmono.ts.m3u8
 #EXTINF:-1 tvg-id="PlanetePlusCrime.fr@SD" group-title="Docs & Replay",Planete+ Crime (1080p)
