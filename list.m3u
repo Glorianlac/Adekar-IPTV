@@ -14,7 +14,7 @@ https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=https%3A%2F%2Fpb-k9hv
 #EXTVLCOPT:http-referrer=https://www.stream4free.tv/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
 https://iptv-resolver.cyberasuskarim.workers.dev/stream/national-geographic.m3u8
-#EXTINF:-1 tvg-logo="" tvg-id="https://i.postimg.cc/4d38RZfw/Univers-et-ses-Mysteres-VEVENT.png" group-title="Docs & Replay",L' Univers et ses Mystères
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/4d38RZfw/Univers-et-ses-Mysteres-VEVENT.png" tvg-id="" group-title="Docs & Replay",L' Univers et ses Mystères
 #EXTVLCOPT:http-referrer=https://www.stream4free.tv/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
 https://iptv-resolver.cyberasuskarim.workers.dev/stream/l-univers-et-ses-mysteres.m3u8
@@ -62,8 +62,6 @@ https://r.eu.cdn-redge.media/livehls/oeu/mt/live/toute_lhistoire/live.livx/playl
 https://d1mdvi698umja9.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-kuib43fy5umqi-ssai-prd/mgg.m3u8
 #EXTINF:-1 channel-id="FR2600010LM" tvg-id="FR2600010LM" tvg-chno="4427" tvg-name="C'est pas sorcier" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR2600010LM_20260929T041436SQUARE.png" group-title="Docs & Replay",C'est pas sorcier
 https://jmp2.uk/stvp-FR2600010LM
-#EXTINF:-1 channel-id="FR26000146V" tvg-id="FR26000146V" tvg-chno="4513" tvg-name="Cuisine Ouverte" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR26000146V_20261208T061404SQUARE.png" group-title="Docs & Replay",Cuisine Ouverte
-https://jmp2.uk/stvp-FR26000146V
 #EXTINF:-1 channel-id="FR1400002XF" tvg-id="FR1400002XF" tvg-chno="4293" tvg-name="Faites entrer l'accusé" tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FR1400002XF_20251111T012047SQUARE.png" group-title="Docs & Replay",Faites entrer l'accusé
 https://iptv-resolver.cyberasuskarim.workers.dev/doubo?url=https%3A%2F%2Fd19baroazz7jh.cloudfront.net%2Fv1%2Fmanifest%2F3722c60a815c199d9c0ef36c5b73da68a62b09d1%2Fcc-vz6iuw13jnx7c%2Fda7a6fa4-b13f-4951-84ec-03260cbc9514%2F3.m3u8
 #EXTINF:-1  tvg-logo="https://images.pluto.tv/channels/67b4b4a21a5ca760802d25fd/colorLogoPNG_1747394750060.png" group-title="Docs & Replay",Adjugé vendu !
@@ -128,8 +126,6 @@ https://jmp2.uk/plu-5f8edad922b10b000753bc37.m3u8
 https://jmp2.uk/plu-6683cd2fca74680008772545.m3u8
 #EXTINF:-1 tvg-logo="https://img1.oqee.net/channel_pictures/3738/w300" tvg-country="France" group-title="Docs & Replay",Crime Enquêtes & Faits divers
 https://stream-us-east-1.getpublica.com/playlist.m3u8?network_id=15081
-#EXTINF:-1 tvg-logo="https://tvpnlogopeu.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/FRBD39000064E_20251118T015629SQUARE.png" tvg-country="France" group-title="Docs & Replay",100% Docs Crime
-https://amg02162-newenconnect-amg02162c2-samsung-fr-1077.playouts.now.amagi.tv/playlist/amg02162-newenconnect-100pour100docs-samsungfr/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.ytimg.com/vi/vtrC6nCoyDw/hq720.jpg" group-title="Docs & Replay",Enquêtes Criminelles (720p)
 https://jmp2.uk/plu-66f55d0b5e4a6e0008c2b920.m3u8
 #EXTINF:-1 tvg-logo="https://images-0.rakuten.tv/storage/global-live-channel/translation/artwork/3098ea90-a872-4b58-b680-f25cb90b370c-width200-quality90.jpeg" tvg-country="France" group-title="Docs & Replay",Enquêtes de Choc
